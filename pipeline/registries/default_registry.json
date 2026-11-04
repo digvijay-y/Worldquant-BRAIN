@@ -1,0 +1,60 @@
+{
+  "fields": {
+    "returns": {
+      "aliases": ["daily returns"],
+      "source": "docs/Brain Python Alphas _ WorldQuant BRAIN.htm",
+      "notes": "Documented example matrix field; verify availability for the selected region and universe before simulation."
+    },
+    "close": {
+      "aliases": ["closing price", "close price"],
+      "source": "docs/Brain Python Alphas _ WorldQuant BRAIN.htm",
+      "notes": "Documented example matrix field; verify availability for the selected region and universe before simulation."
+    }
+  },
+  "operators": {
+    "abs": {
+      "source": "docs/WorldQuant BRAIN.htm",
+      "notes": "Absolute value."
+    },
+    "add": {
+      "source": "docs/WorldQuant BRAIN.htm",
+      "notes": "Element-wise addition; supports the documented filter behavior."
+    },
+    "divide": {
+      "source": "docs/WorldQuant BRAIN.htm",
+      "notes": "Division; guard zero denominators with an epsilon."
+    },
+    "multiply": {
+      "source": "docs/WorldQuant BRAIN.htm",
+      "notes": "Element-wise multiplication; handle NaNs deliberately."
+    },
+    "rank": {
+      "source": "docs/How to translate Fast Expression Alpha into Python Alpha _ WorldQuant BRAIN.htm",
+      "notes": "Cross-sectional rank documented in the translation example."
+    },
+    "ts_rank": {
+      "source": "docs/How to translate Fast Expression Alpha into Python Alpha _ WorldQuant BRAIN.htm",
+      "notes": "Time-series rank documented in the translation example."
+    },
+    "ts_mean": {
+      "source": "docs/❗Understanding simulation limits _ WorldQuant BRAIN.htm",
+      "notes": "Time-series aggregation operator documented as a search-space example."
+    },
+    "ts_delta": {
+      "source": "docs/❗Understanding simulation limits _ WorldQuant BRAIN.htm",
+      "notes": "Time-series delta operator documented as a search-space example."
+    },
+    "ts_zscore": {
+      "source": "docs/❗Understanding simulation limits _ WorldQuant BRAIN.htm",
+      "notes": "Time-series z-score operator documented as a search-space example."
+    },
+    "group_rank": {
+      "source": "docs/❗Understanding simulation limits _ WorldQuant BRAIN.htm",
+      "notes": "Group operator documented as a search-space example."
+    },
+    "group_zscore": {
+      "source": "docs/❗Understanding simulation limits _ WorldQuant BRAIN.htm",
+      "notes": "Group operator documented as a search-space example."
+    }
+  }
+}

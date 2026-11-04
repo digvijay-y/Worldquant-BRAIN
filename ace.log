@@ -1,0 +1,62 @@
+2025-08-15 02:24:06,781 - ace - ERROR - Child Simulation failed: {'id': '1RB5DedXX51VaWD11pHFpyR6', 'type': 'REGULAR', 'status': 'CANCELLED'}
+2025-08-15 02:24:08,610 - ace - ERROR - Child Simulation failed: {'id': 'G2S235ed57vbKvuoNzEu6j', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Operator ts_rank does not support event inputs', 'location': {'line': 1, 'start': 0, 'end': 32, 'property': 'regular'}}
+2025-08-15 02:24:10,361 - ace - ERROR - Child Simulation failed: {'id': 'F1yqf4FF4CM9ne5dtTwzKS', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Operator ts_rank does not support event inputs', 'location': {'line': 1, 'start': 0, 'end': 29, 'property': 'regular'}}
+2025-08-15 02:24:14,857 - ace - ERROR - Simulation failed. {'id': '2O2ptX1jV4xT9JK14z8iF4cF', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Operator ts_rank does not support event inputs', 'location': {'line': 1, 'start': 0, 'end': 30, 'property': 'regular'}}
+2025-08-16 12:32:30,999 - ace - WARNING - No fields found: region=USA, delay=1, universe=TOP3000, type=VECTOR, dataset.id=fnd
+2025-08-16 14:01:03,556 - ace - WARNING - List of alphas too short, single concurrent simulations will be used instead of multisimulations
+2025-08-16 14:03:01,198 - ace - ERROR - Simulation failed. {'id': '1B2T1cgfR4RQ9YfQDhQLd7Q', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Attempted to use inaccessible or unknown operator "delta"', 'location': {'line': 1, 'start': 63, 'end': 78, 'property': 'regular'}}
+2025-08-16 14:57:17,040 - ace - WARNING - List of alphas too short, single concurrent simulations will be used instead of multisimulations
+2025-08-16 14:57:22,175 - ace - ERROR - Simulation failed. {'id': '2qO4oE85f5ke9FfBWNbSgIJ', 'type': 'REGULAR', 'status': 'ERROR', 'message': 'Attempted to use inaccessible or unknown operator "delta"', 'location': {'line': 1, 'start': 63, 'end': 78, 'property': 'regular'}}
+2025-08-16 15:19:25,553 - ace - WARNING - List of alphas too short, single concurrent simulations will be used instead of multisimulations
+2025-08-16 17:19:14,910 - ace - ERROR - Child Simulation failed: {'id': 'BJsabeLl55w8GkbiSTvZCI', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:19:15,320 - ace - ERROR - Child Simulation failed: {'id': '6NLfX7174JQbuO9GqL2srZ', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:19:15,728 - ace - ERROR - Child Simulation failed: {'id': '4DpBa924i4tCb0EOhq4vXxR', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:19:22,097 - ace - ERROR - Child Simulation failed: {'id': '1FJ8w02S64Oc8EAyJMwpF5d', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:19:22,691 - ace - ERROR - Child Simulation failed: {'id': '4xfgfBbIS4kpazXrCop2zg3', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:19:23,101 - ace - ERROR - Child Simulation failed: {'id': 'XiVwZ1rG4yXaApGMBY1WKf', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:20:45,537 - ace - ERROR - Child Simulation failed: {'id': '1TfuOwf1z4EWaJGwFLf0PiA', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:20:45,956 - ace - ERROR - Child Simulation failed: {'id': '1BforT4YX4lmbMq169OrYfSV', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:20:46,322 - ace - ERROR - Child Simulation failed: {'id': '2MMjCE5Oy533aAoAjTj8pPL', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:20:56,064 - ace - ERROR - Child Simulation failed: {'id': '33mORo1SR4oOcxFd59lRmIe', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:20:56,471 - ace - ERROR - Child Simulation failed: {'id': '2jLEAnpO5aMbJ4IvefJoHb', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:20:56,806 - ace - ERROR - Child Simulation failed: {'id': '2TUfWUaeF4wsauz1flEmNfbE', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:22:03,701 - ace - ERROR - Child Simulation failed: {'id': '48ppJ94jf4P6bDtYE6ZjoJc', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:22:04,043 - ace - ERROR - Child Simulation failed: {'id': '42QqW2giE4F89Z51eUd0wVvv', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:22:04,437 - ace - ERROR - Child Simulation failed: {'id': '25l5i06X74W9aN314cFIB1se', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:22:17,702 - ace - ERROR - Child Simulation failed: {'id': '3xrx6244E4Adc7M1hL2bgZKK', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:22:18,110 - ace - ERROR - Child Simulation failed: {'id': '1bwijle064hS9c4pvxKrUY3', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:22:18,516 - ace - ERROR - Child Simulation failed: {'id': '1oeCVq3gg4Re8XpzvL5qIlE', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:22:49,262 - ace - ERROR - Child Simulation failed: {'id': '20N9rJd6N4k2bH111ZgO3vXB', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:22:49,648 - ace - ERROR - Child Simulation failed: {'id': '13GrrA4eB4P3a1t8Dsfs3nQ', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:22:50,013 - ace - ERROR - Child Simulation failed: {'id': 'vCAGqd284s8cdcbKj5VD9s', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:23:34,501 - ace - ERROR - Child Simulation failed: {'id': '3GolOP71y4zS9R5a3PCk9Vz', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:23:34,929 - ace - ERROR - Child Simulation failed: {'id': '3TAuDxf3A4gxbBfIzg9vSLK', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:23:35,308 - ace - ERROR - Child Simulation failed: {'id': '3PGJON3oT5ei92GIaeua3pb', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:23:54,368 - ace - ERROR - Child Simulation failed: {'id': '3NryVEgdm4OIa0VU53XcajC', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:23:54,779 - ace - ERROR - Child Simulation failed: {'id': '39N4zCaPi4C6bFClyvGewRg', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:23:55,186 - ace - ERROR - Child Simulation failed: {'id': 'kkFADg1c52LaTd4nG7kczi', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:24:15,768 - ace - ERROR - Child Simulation failed: {'id': '1SG9K6ao45gN9q94UpcSHOT', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:24:16,177 - ace - ERROR - Child Simulation failed: {'id': '1Z8BgcG04NtbRYJUwpi4Kr', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:24:16,689 - ace - ERROR - Child Simulation failed: {'id': '45qiLE4Jl4mmblfAbBi4NUf', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:25:12,911 - ace - ERROR - Child Simulation failed: {'id': '1WOo3ZgKJ5fKbI5wh7swpkF', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:25:13,319 - ace - ERROR - Child Simulation failed: {'id': '19vPpigsv5cUaRWd6KhBYNc', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:25:13,804 - ace - ERROR - Child Simulation failed: {'id': '26rmxc3wl4jw9cPbi4dRitl', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:25:14,173 - ace - ERROR - Child Simulation failed: {'id': '2UpgPn9dK5jGa3GzzeOgb8Z', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:25:14,565 - ace - ERROR - Child Simulation failed: {'id': 'E1ECi7bL4gtcx1CSWe9sT1', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:25:14,958 - ace - ERROR - Child Simulation failed: {'id': 'cb1893d24PacL5Y6aNk04T', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:27:55,892 - ace - ERROR - Child Simulation failed: {'id': '2kgssh9sr4trb3y19ZdEcebS', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:27:55,965 - ace - ERROR - Child Simulation failed: {'id': '1FmKuSbRs5j38BLE4sPWJ8Q', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:27:56,227 - ace - ERROR - Child Simulation failed: {'id': '3l9WV14MR5fvbw65P81gJhF', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:27:56,299 - ace - ERROR - Child Simulation failed: {'id': '34APUjdtk584bG7118mPFPmg', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:27:56,651 - ace - ERROR - Child Simulation failed: {'id': '1XaDDAcC859WcyVS2IxOGqG', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:27:56,664 - ace - ERROR - Child Simulation failed: {'id': '2aR06fdo74qj9odggjmAqp6', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:27:57,476 - ace - ERROR - Child Simulation failed: {'id': '3LeyE7h004hlckpxsyn7ujT', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:27:57,809 - ace - ERROR - Child Simulation failed: {'id': '2dMSXO6Tp4Te9ceM2X5lhrx', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:27:58,187 - ace - ERROR - Child Simulation failed: {'id': '36esmU2KI53mb6jBgEMhetU', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:29:19,187 - ace - ERROR - Child Simulation failed: {'id': '1WngfS5Lu4GMcklJRDpgADe', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:29:19,599 - ace - ERROR - Child Simulation failed: {'id': 'KfVT11Zp4II8OgUDO32K4l', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:29:20,006 - ace - ERROR - Child Simulation failed: {'id': 'eCDx4xz58GaOvgO9Kn9LX', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:29:29,837 - ace - ERROR - Child Simulation failed: {'id': '4ovQdS8GZ4kqbkFyDGonpyp', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-16 17:29:30,246 - ace - ERROR - Child Simulation failed: {'id': '1sK1Tk87K5iV8LtAoJ2bIRw', 'type': 'REGULAR', 'status': 'FAIL'}
+2025-08-18 19:48:42,590 - ace - WARNING - No fields found: region=GLB, delay=1, universe=TOP3000, type=MATRIX, dataset.id=news18
+2025-10-10 17:20:21,463 - ace - WARNING - No fields found: region=GLB, delay=1, universe=MINVOL1M, type=MATRIX, dataset.id=dataset_id

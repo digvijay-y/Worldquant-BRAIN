@@ -1,0 +1,1266 @@
+{
+  "job_id": "job_20261101T110305Z_62f217d8e9e368a5",
+  "paper": {
+    "paper_id": "paper_8f5141be13ed9d12",
+    "title": "Forecasting relative returns for S&P 500 stocks using machine learning",
+    "source_path": "research\\inbox\\job_20261101T110305Z_62f217d8e9e368a5\\tmp6sm8ovfc.pdf",
+    "extracted_at": "2026-11-01T11:05:20.710371+00:00",
+    "abstract": "Htun, Biehl, and Petkov (2024) investigate whether historical stock returns relative to the S&P 500 index can predict whether a stock will outperform the index by more than 2% at any point during the next 10 trading days. The study uses 13 historical relative-return features spanning 1 to 260 trading days, 494 S&P 500 stocks, and random forest (RF), support vector machine (SVM), and long short-term memory (LSTM) classifiers. Models are evaluated using rolling training and testing windows over 2019–2021. LSTM achieves mean accuracy of 0.52, precision of 0.503, and recall of 0.56, outperforming a random-choice baseline. The paper reports statistically significant classification improvements but does not establish positive risk-adjusted trading returns after transaction costs. The BRAIN experiments proposed below investigate whether the paper's relative-return features contain independently testable cross-sectional alpha signals without assuming that the reported machine-learning results directly translate into profitable trading strategies.",
+    "hypotheses": [
+      {
+        "hypothesis_id": "paper_8f5141be13ed9d12_h001",
+        "statement": "Historical stock returns relative to the S&P 500 index contain information about future relative outperformance. Empirical claim: the paper finds that classifiers using 13 historical relative-return features outperform random classification. Proposed BRAIN experiment: test whether individual historical relative-return features predict subsequent cross-sectional stock performance.",
+        "mechanism": "Persistent relative performance, investor behavior, and temporal dependencies may cause historical stock-versus-index returns to contain predictive information. The paper demonstrates classification performance rather than identifying a specific momentum or reversal mechanism.",
+        "category": "Relative returns / Cross-sectional momentum",
+        "holding_horizon": "10 trading days, matching the paper's classification horizon.",
+        "required_inputs": [
+          "Daily stock closing price P(i)",
+          "Daily S&P 500 index closing price P_SP(i)",
+          "Historical lookback k in {260, 180, 150, 120, 100, 80, 60, 40, 20, 15, 10, 5, 1} trading days"
+        ],
+        "candidate_formulas": [
+          "R(i,k) = 100 * (P(i) - P(i-k)) / P(i-k)",
+          "R_SP(i,k) = 100 * (P_SP(i) - P_SP(i-k)) / P_SP(i-k)",
+          "X(i,k) = R(i,k) - R_SP(i,k)",
+          "X(i,{d}) = 100 * ((P(i) - P(i-{d})) / P(i-{d}) - (P_SP(i) - P_SP(i-{d})) / P_SP(i-{d}))"
+        ],
+        "limitations": [
+          "The paper does not establish that larger historical relative returns predict larger future returns monotonically.",
+          "The study uses all 13 features jointly rather than demonstrating the standalone predictive value of any individual lookback.",
+          "The direction and strength of a tradable signal must be determined empirically.",
+          "S&P 500 index closing-price availability and corresponding BRAIN field mappings require verification.",
+          "The paper evaluates classification metrics rather than alpha Sharpe, turnover, drawdown, or transaction-cost-adjusted profitability."
+        ],
+        "provenance": [
+          {
+            "source": "research\\inbox\\job_20261101T110305Z_62f217d8e9e368a5\\tmp6sm8ovfc.pdf",
+            "locator": "Pages 5–7, Data and methods; Definitions and computation of features and feature vectors; Equations (1) and (2); Table 2. Pages 11–13, Tables 5–8.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8f5141be13ed9d12_h002",
+        "statement": "Relative-return information across multiple historical horizons may predict future index outperformance more effectively than any single historical horizon. Empirical claim: the paper's classifiers jointly use 13 relative-return features and achieve better-than-random classification performance. Proposed BRAIN experiment: evaluate combinations of the paper's original features against their individual components.",
+        "mechanism": "Relative returns measured over different periods describe distinct aspects of a stock's performance history. Their joint information may capture temporal patterns not represented by one observation. The paper does not isolate which combinations drive predictive performance.",
+        "category": "Multi-horizon relative returns / Feature combination",
+        "holding_horizon": "10 trading days.",
+        "required_inputs": [
+          "Daily stock closing price P(i)",
+          "Daily S&P 500 index closing price P_SP(i)",
+          "Relative-return features X(i,260), X(i,180), X(i,150), X(i,120), X(i,100), X(i,80), X(i,60), X(i,40), X(i,20), X(i,15), X(i,10), X(i,5), X(i,1)"
+        ],
+        "candidate_formulas": [
+          "X(i,k) = 100 * ((P(i) - P(i-k)) / P(i-k) - (P_SP(i) - P_SP(i-k)) / P_SP(i-k))",
+          "F(i) = [X(i,260), X(i,180), X(i,150), X(i,120), X(i,100), X(i,80), X(i,60), X(i,40), X(i,20), X(i,15), X(i,10), X(i,5), X(i,1)]"
+        ],
+        "limitations": [
+          "F(i) is a 13-dimensional feature vector, not a directly executable scalar BRAIN alpha expression.",
+          "The paper does not provide a weighted linear combination or a standalone aggregation formula.",
+          "No individual feature ablation study is reported.",
+          "The RF, SVM, and LSTM models can represent nonlinear interactions that a simple formula may not reproduce.",
+          "A later mapping and modeling stage must determine whether and how the vector can be represented using available BRAIN inputs and operators."
+        ],
+        "provenance": [
+          {
+            "source": "research\\inbox\\job_20261101T110305Z_62f217d8e9e368a5\\tmp6sm8ovfc.pdf",
+            "locator": "Pages 5–7, Definitions and computation of features and feature vectors; Equations (1) and (2); Table 2. Pages 8–10, classifier descriptions.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8f5141be13ed9d12_h003",
+        "statement": "Historical relative-return patterns may help identify stocks that will exceed the S&P 500 index return by more than 2% at least once during the next 10 trading days. Empirical claim: the paper reports statistically significant predictive classification using this target. Proposed BRAIN experiment: assess whether historical relative-return signals predict the same threshold event and whether those predictions have trading value.",
+        "mechanism": "The target focuses on the probability of reaching a positive relative-performance threshold within a fixed horizon rather than predicting the exact future closing price or terminal return. Historical relative-return patterns may distinguish stocks with different probabilities of reaching that threshold.",
+        "category": "Relative outperformance / Event classification",
+        "holding_horizon": "Up to 10 trading days; the event can occur on any of the next 10 trading days.",
+        "required_inputs": [
+          "Daily stock closing price P(i)",
+          "Daily S&P 500 index closing price P_SP(i)",
+          "Historical relative-return feature vector F(i)",
+          "Future stock and index closing prices for constructing evaluation labels",
+          "Outperformance threshold of 2%",
+          "Forward evaluation horizon of 10 trading days"
+        ],
+        "candidate_formulas": [
+          "X(i,k) = R(i,k) - R_SP(i,k)",
+          "y(i) = 1 if max_{k in {1,2,...,10}} X(i+k,k) > 2; otherwise y(i) = 0",
+          "F(i) = [X(i,260), X(i,180), X(i,150), X(i,120), X(i,100), X(i,80), X(i,60), X(i,40), X(i,20), X(i,15), X(i,10), X(i,5), X(i,1)]"
+        ],
+        "limitations": [
+          "The class label uses future prices and must never be used as a live alpha input.",
+          "The threshold is 2 percentage points of relative return, expressed using the paper's percentage-return convention.",
+          "The event concerns the maximum relative return reached during the horizon, not necessarily the return realized on day 10.",
+          "The reported event frequency is approximately 49% for the selected threshold and sample, but this frequency may change across universes and market periods.",
+          "The paper does not report a complete executable trading strategy or realized profit after costs.",
+          "A binary event classifier is not automatically equivalent to a continuously ranked cross-sectional alpha."
+        ],
+        "provenance": [
+          {
+            "source": "research\\inbox\\job_20261101T110305Z_62f217d8e9e368a5\\tmp6sm8ovfc.pdf",
+            "locator": "Pages 7–8, Definition and computation of the class labels; Equation (3); Table 3. Page 13, Conclusions.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8f5141be13ed9d12_h004",
+        "statement": "The predictive performance of historical relative-return patterns may depend on the selected lookback horizon. Empirical claim: the paper uses 13 distinct lookbacks but does not report standalone performance for each one. Proposed BRAIN experiment: systematically test the paper's original lookbacks to identify whether short-, intermediate-, or long-horizon relative returns provide stronger signals.",
+        "mechanism": "Different historical windows summarize different segments of stock-versus-index performance. Their predictive content may differ because market behavior and return dependencies vary across time scales.",
+        "category": "Lookback sensitivity / Relative-return factor research",
+        "holding_horizon": "10 trading days, with historical lookbacks ranging from 1 to 260 trading days.",
+        "required_inputs": [
+          "Daily stock closing price P(i)",
+          "Daily S&P 500 index closing price P_SP(i)",
+          "Historical lookbacks of 1, 5, 10, 15, 20, 40, 60, 80, 100, 120, 150, 180, and 260 trading days"
+        ],
+        "candidate_formulas": [
+          "X(i,{d}) = 100 * ((P(i) - P(i-{d})) / P(i-{d}) - (P_SP(i) - P_SP(i-{d})) / P_SP(i-{d}))"
+        ],
+        "limitations": [
+          "Lookback optimization is a proposed experiment, not an empirical result demonstrated by the paper.",
+          "The paper does not establish an optimal individual lookback.",
+          "Searching many lookbacks can introduce multiple-testing bias and overfitting.",
+          "The strongest classification feature need not generate the strongest tradable alpha.",
+          "A robust evaluation requires out-of-sample validation and consistent data availability."
+        ],
+        "provenance": [
+          {
+            "source": "research\\inbox\\job_20261101T110305Z_62f217d8e9e368a5\\tmp6sm8ovfc.pdf",
+            "locator": "Pages 5–7, Definitions and computation of features and feature vectors; Equations (1) and (2); Table 2. Pages 13–14, Conclusions and future research.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8f5141be13ed9d12_h005",
+        "statement": "Nonlinear and sequential relationships among historical relative returns may contain predictive information beyond a simple individual relative-return signal. Empirical claim: LSTM outperforms RF and SVM on mean accuracy, precision, and recall in the paper's experiments. Proposed BRAIN experiment: compare simple relative-return alpha candidates with more complex combinations or externally trained predictive scores, subject to BRAIN capabilities.",
+        "mechanism": "LSTM models can represent temporal dependencies and nonlinear relationships among input observations. The paper attributes the method's suitability to modeling temporal sequences, but it does not identify a specific mathematical interaction responsible for the improvement.",
+        "category": "Nonlinear temporal dependencies / Machine-learning signal",
+        "holding_horizon": "10 trading days.",
+        "required_inputs": [
+          "Historical 13-dimensional relative-return feature vectors F(i)",
+          "Stock-specific historical training observations",
+          "Forward 10-day relative-outperformance class labels for model training",
+          "LSTM classifier or an equivalent supported predictive-model output"
+        ],
+        "candidate_formulas": [
+          "F(i) = [X(i,260), X(i,180), X(i,150), X(i,120), X(i,100), X(i,80), X(i,60), X(i,40), X(i,20), X(i,15), X(i,10), X(i,5), X(i,1)]",
+          "X(i,k) = R(i,k) - R_SP(i,k)"
+        ],
+        "limitations": [
+          "The paper does not supply a closed-form formula equivalent to the trained LSTM.",
+          "No BRAIN operator or field is assumed to implement LSTM inference.",
+          "The reported LSTM architecture uses three layers of 260 units each, two dropout layers with dropout rate 0.2, one Dense layer, batch size 64, Adam optimization, sigmoid activation, and 200 training epochs.",
+          "The reported average accuracy improvement over random choice is approximately 2 percentage points, which does not independently establish economic profitability.",
+          "The paper reports classifier comparisons rather than comparisons with optimized conventional alpha factors.",
+          "Any external model score requires separate feasibility, availability, and look-ahead-bias checks."
+        ],
+        "provenance": [
+          {
+            "source": "research\\inbox\\job_20261101T110305Z_62f217d8e9e368a5\\tmp6sm8ovfc.pdf",
+            "locator": "Pages 8–10, Random forest classifier, Support vector machines classifier, Long short-term memory classifier, and Results. Pages 10–13, Tables 5–8 and statistical comparisons.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8f5141be13ed9d12_h006",
+        "statement": "Relative-return prediction performance may vary across market regimes. Empirical claim: the paper reports higher LSTM classification performance in 2020 than in 2019 and different positive-class frequencies across years. Proposed BRAIN experiment: test the stability of relative-return alpha candidates across distinct market periods.",
+        "mechanism": "Changes in market conditions can alter the frequency of large relative-return events and the predictive relationships present in historical returns. The observed year-to-year differences motivate regime-specific robustness tests but do not establish a causal regime mechanism.",
+        "category": "Market-regime sensitivity / Alpha robustness",
+        "holding_horizon": "10 trading days, evaluated across separate calendar-year market periods.",
+        "required_inputs": [
+          "Daily stock closing price P(i)",
+          "Daily S&P 500 index closing price P_SP(i)",
+          "Historical relative-return feature vectors F(i)",
+          "Calendar-year or market-period identifiers",
+          "Forward 10-day relative-outperformance labels for evaluation"
+        ],
+        "candidate_formulas": [
+          "X(i,k) = R(i,k) - R_SP(i,k)",
+          "y(i) = 1 if max_{k in {1,2,...,10}} X(i+k,k) > 2; otherwise y(i) = 0"
+        ],
+        "limitations": [
+          "The paper does not define an executable market-regime indicator.",
+          "Calendar-year segmentation is an evaluation method, not a predictive alpha formula.",
+          "The observed class-1 frequencies are 0.43 in 2019, 0.57 in 2020, and 0.48 in 2021.",
+          "The reported LSTM accuracies are 0.51, 0.53, and 0.52 for 2019, 2020, and 2021 respectively.",
+          "Year-to-year differences do not establish that a regime-conditioned trading strategy is profitable.",
+          "Testing additional regimes and market periods is necessary before drawing general conclusions."
+        ],
+        "provenance": [
+          {
+            "source": "research\\inbox\\job_20261101T110305Z_62f217d8e9e368a5\\tmp6sm8ovfc.pdf",
+            "locator": "Pages 10–11, Results; Tables 4 and 5. Pages 13–14, Conclusions and future research.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8f5141be13ed9d12_h007",
+        "statement": "Relative-return signals should be evaluated using temporally separated training and testing windows to determine whether apparent predictive performance persists out of sample. Empirical method: the paper trains stock-specific classifiers on 253 trading days, separates training and testing by a 10-day gap, and evaluates the following 21 trading days. Proposed BRAIN experiment: use comparable temporal separation when validating candidate relative-return alphas.",
+        "mechanism": "Forward-return labels depend on future observations. A temporal gap prevents the final training labels from extending into the subsequent test period, reducing label-overlap leakage.",
+        "category": "Walk-forward validation / Research methodology",
+        "holding_horizon": "10-day prediction horizon; 253-day training window, 10-day gap, and 21-day testing window.",
+        "required_inputs": [
+          "Historical stock and S&P 500 index closing prices",
+          "Historical relative-return features F(i)",
+          "Forward 10-day relative-outperformance labels",
+          "253 consecutive trading-day training window",
+          "10 trading-day separation gap",
+          "21 trading-day testing window"
+        ],
+        "candidate_formulas": [
+          "F(i) = [X(i,260), X(i,180), X(i,150), X(i,120), X(i,100), X(i,80), X(i,60), X(i,40), X(i,20), X(i,15), X(i,10), X(i,5), X(i,1)]",
+          "y(i) = 1 if max_{k in {1,2,...,10}} X(i+k,k) > 2; otherwise y(i) = 0"
+        ],
+        "limitations": [
+          "This is a validation hypothesis and experimental protocol, not a standalone tradable alpha.",
+          "The paper uses 23 sliding-window positions and reports 483 test predictions per stock.",
+          "BRAIN simulation settings may not reproduce the paper's stock-specific rolling model retraining.",
+          "The 10-day separation addresses label overlap at the train-test boundary but does not eliminate all forms of overfitting or selection bias.",
+          "The paper's historical S&P 500 constituent selection and survivorship characteristics require independent review.",
+          "A BRAIN evaluation must additionally assess Sharpe, turnover, drawdown, transaction costs, and out-of-sample robustness."
+        ],
+        "provenance": [
+          {
+            "source": "research\\inbox\\job_20261101T110305Z_62f217d8e9e368a5\\tmp6sm8ovfc.pdf",
+            "locator": "Page 8, Sliding window approach to training and testing; Figure 1. Pages 7–8, Equation (3). Pages 9–10, Results.",
+            "excerpt": ""
+          }
+        ]
+      }
+    ],
+    "provenance": [
+      {
+        "source": "research\\inbox\\job_20261101T110305Z_62f217d8e9e368a5\\tmp6sm8ovfc.pdf",
+        "locator": "structured extraction",
+        "excerpt": ""
+      }
+    ],
+    "extraction_status": "structured_draft"
+  },
+  "mappings": [
+    {
+      "paper_id": "paper_8f5141be13ed9d12",
+      "hypothesis_id": "paper_8f5141be13ed9d12_h001",
+      "fields": [
+        {
+          "requested": "Daily stock closing price P(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Daily S&P 500 index closing price P_SP(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Historical lookback k in {260, 180, 150, 120, 100, 80, 60, 40, 20, 15, 10, 5, 1} trading days",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        }
+      ],
+      "operators": [
+        {
+          "requested": "R",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "R_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "R",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "R_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "paper_id": "paper_8f5141be13ed9d12",
+      "hypothesis_id": "paper_8f5141be13ed9d12_h002",
+      "fields": [
+        {
+          "requested": "Daily stock closing price P(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Daily S&P 500 index closing price P_SP(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Relative-return features X(i,260), X(i,180), X(i,150), X(i,120), X(i,100), X(i,80), X(i,60), X(i,40), X(i,20), X(i,15), X(i,10), X(i,5), X(i,1)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        }
+      ],
+      "operators": [
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "F",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "paper_id": "paper_8f5141be13ed9d12",
+      "hypothesis_id": "paper_8f5141be13ed9d12_h003",
+      "fields": [
+        {
+          "requested": "Daily stock closing price P(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Daily S&P 500 index closing price P_SP(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Historical relative-return feature vector F(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Future stock and index closing prices for constructing evaluation labels",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Outperformance threshold of 2%",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Forward evaluation horizon of 10 trading days",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        }
+      ],
+      "operators": [
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "R",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "R_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "y",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "y",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "F",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "paper_id": "paper_8f5141be13ed9d12",
+      "hypothesis_id": "paper_8f5141be13ed9d12_h004",
+      "fields": [
+        {
+          "requested": "Daily stock closing price P(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Daily S&P 500 index closing price P_SP(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Historical lookbacks of 1, 5, 10, 15, 20, 40, 60, 80, 100, 120, 150, 180, and 260 trading days",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        }
+      ],
+      "operators": [
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "P_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "paper_id": "paper_8f5141be13ed9d12",
+      "hypothesis_id": "paper_8f5141be13ed9d12_h005",
+      "fields": [
+        {
+          "requested": "Historical 13-dimensional relative-return feature vectors F(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Stock-specific historical training observations",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Forward 10-day relative-outperformance class labels for model training",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "LSTM classifier or an equivalent supported predictive-model output",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        }
+      ],
+      "operators": [
+        {
+          "requested": "F",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "R",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "R_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "paper_id": "paper_8f5141be13ed9d12",
+      "hypothesis_id": "paper_8f5141be13ed9d12_h006",
+      "fields": [
+        {
+          "requested": "Daily stock closing price P(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Daily S&P 500 index closing price P_SP(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Historical relative-return feature vectors F(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Calendar-year or market-period identifiers",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Forward 10-day relative-outperformance labels for evaluation",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        }
+      ],
+      "operators": [
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "R",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "R_SP",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "y",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "y",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        }
+      ],
+      "status": "needs_review"
+    },
+    {
+      "paper_id": "paper_8f5141be13ed9d12",
+      "hypothesis_id": "paper_8f5141be13ed9d12_h007",
+      "fields": [
+        {
+          "requested": "Historical stock and S&P 500 index closing prices",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Historical relative-return features F(i)",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "Forward 10-day relative-outperformance labels",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "253 consecutive trading-day training window",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "10 trading-day separation gap",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        },
+        {
+          "requested": "21 trading-day testing window",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified field registry.",
+          "source": ""
+        }
+      ],
+      "operators": [
+        {
+          "requested": "F",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "y",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "X",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        },
+        {
+          "requested": "y",
+          "resolved": "",
+          "status": "unmappable",
+          "rationale": "No exact or alias match in the verified operator registry.",
+          "source": ""
+        }
+      ],
+      "status": "needs_review"
+    }
+  ],
+  "candidates": [],
+  "validation": [],
+  "simulation_plan": [],
+  "status": "dry_run_ready"
+}

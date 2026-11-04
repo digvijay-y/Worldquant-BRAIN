@@ -1,0 +1,14 @@
+{
+  "job_id": "job_20261101T110722Z_62f217d8e9e368a5",
+  "attachment": "research\\inbox\\job_20261101T110722Z_62f217d8e9e368a5\\tmpb7uewqhu.pdf",
+  "source_name": "tmpb7uewqhu.pdf",
+  "provider": "chatgpt_app",
+  "model": "chatgpt-app-handoff",
+  "regions": [
+    "USA"
+  ],
+  "categories": [],
+  "status": "dry_run_ready",
+  "created_at": "2026-11-01T11:07:22.979435+00:00",
+  "result": "research\\inbox\\job_20261101T110722Z_62f217d8e9e368a5\\dry_run.json"
+}

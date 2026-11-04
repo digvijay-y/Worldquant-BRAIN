@@ -1,0 +1,28 @@
+"""Paper-to-Alpha research pipeline foundations."""
+
+__all__ = [
+    "config",
+    "schemas",
+    "extract_paper",
+    "brain_registry",
+    "map_to_brain",
+    "candidates",
+    "dedup",
+    "structured_extract",
+    "scheduler",
+    "executor",
+    "evaluation",
+    "report",
+    "orchestrator",
+    "providers",
+    "validation",
+    "matrix",
+    "result_store",
+    "ace_results",
+    "aggregate",
+    "retrieval",
+    "attachment_jobs",
+    "job_runner",
+    "live_guard",
+    "chat_bridge",
+]

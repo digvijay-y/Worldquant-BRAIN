@@ -1,0 +1,12 @@
+{
+  "inbox": "research/inbox",
+  "worker": "python watch_inbox.py research/inbox",
+  "mode": "dry_run_only",
+  "live_execution": false,
+  "recommended_schedule": "Run once per new attachment or every 15 minutes",
+  "notes": [
+    "Set OPENAI_API_KEY or MISTRAL_API_KEY outside the repository.",
+    "Review dry_run.json before enabling any live execution.",
+    "Live execution also requires BRAIN_ENABLE_LIVE=1 and --confirm."
+  ]
+}

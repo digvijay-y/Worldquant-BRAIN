@@ -1,0 +1,13 @@
+{
+  "job_id": "job_20261101T105840Z_62f217d8e9e368a5",
+  "attachment": "research\\inbox\\job_20261101T105840Z_62f217d8e9e368a5\\tmpaxq3l1u5.pdf",
+  "source_name": "tmpaxq3l1u5.pdf",
+  "provider": "openai",
+  "model": "gpt-6.1-sol",
+  "regions": [
+    "USA"
+  ],
+  "categories": [],
+  "status": "received",
+  "created_at": "2026-11-01T10:58:40.313130+00:00"
+}
