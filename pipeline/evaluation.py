@@ -9,14 +9,14 @@ from typing import Any
 
 @dataclass
 class GateThresholds:
-    """Snapshot defaults from the local BRAIN submission guidance.
+    """Research targets; actual BRAIN checks remain authoritative.
 
     Keep these configurable because thresholds can vary by delay, region,
     universe, Alpha type, and future platform policy.
     """
 
     min_fitness: float = 1.0
-    min_sharpe: float = 1.25
+    min_sharpe: float = 2.0
     min_turnover: float = 0.01
     max_turnover: float = 0.70
     max_weight: float = 0.10
@@ -40,6 +40,8 @@ class NormalizedMetrics:
     self_correlation: float | None = None
     sub_universe_sharpe: float | None = None
     realization_horizon: float | None = None
+    selection_split: str = "unknown"
+    platform_checks: list[dict[str, Any]] = field(default_factory=list)
     raw: dict[str, Any] = field(default_factory=dict)
 
 
@@ -78,15 +80,33 @@ def _first(source: dict[str, Any], *keys: str) -> Any:
     return None
 
 
+def _records(value: Any) -> list[dict[str, Any]]:
+    if hasattr(value, "to_dict"):
+        try:
+            value = value.to_dict(orient="records")
+        except TypeError:
+            value = value.to_dict()
+    if isinstance(value, dict):
+        return [value]
+    if isinstance(value, list):
+        return [item for item in value if isinstance(item, dict)]
+    return []
+
+
 def normalize_result(result: dict[str, Any], *, category: str = "unclassified") -> NormalizedMetrics:
     """Normalize common ACE/BRAIN result shapes without changing raw data."""
 
-    stats = result.get("is_stats") or result.get("is") or result.get("stats") or {}
-    if isinstance(stats, list):
-        stats = stats[0] if stats else {}
-    if not isinstance(stats, dict):
-        stats = {}
-    settings = result.get("simulate_data", {}).get("settings", {})
+    train = _records(result.get("train"))
+    stats_value = result.get("is_stats")
+    if stats_value is None:
+        stats_value = result.get("is")
+    if stats_value is None:
+        stats_value = result.get("stats")
+    stats_records = _records(stats_value)
+    stats = train[0] if train else (stats_records[0] if stats_records else {})
+    selection_split = "train" if train else "is_summary" if stats else "unknown"
+    simulation = result.get("simulate_data") or {}
+    settings = simulation.get("settings", {}) if isinstance(simulation, dict) else {}
     alpha_id = str(result.get("alpha_id") or stats.get("alpha_id") or "")
     return NormalizedMetrics(
         alpha_id=alpha_id,
@@ -104,6 +124,8 @@ def normalize_result(result: dict[str, Any], *, category: str = "unclassified") 
         self_correlation=_number(_first(stats, "selfCorrelation", "self_correlation")),
         sub_universe_sharpe=_number(_first(stats, "subUniverseSharpe", "sub_universe_sharpe")),
         realization_horizon=_number(_first(stats, "realizationHorizon", "realization_horizon")),
+        selection_split=selection_split,
+        platform_checks=_records(result.get("is_tests")),
         raw=result,
     )
 
@@ -116,10 +138,16 @@ def _minimum(name: str, value: float | None, threshold: float) -> GateResult:
 
 def evaluate(metrics: NormalizedMetrics, thresholds: GateThresholds | None = None) -> Evaluation:
     thresholds = thresholds or GateThresholds()
-    gates = [
-        _minimum("fitness", metrics.fitness, thresholds.min_fitness),
-        _minimum("sharpe", metrics.sharpe, thresholds.min_sharpe),
-    ]
+    if metrics.selection_split != "train":
+        gates = [
+            GateResult("fitness", "unknown", "training split metrics are required for candidate selection"),
+            GateResult("sharpe", "unknown", "training split metrics are required for candidate selection"),
+        ]
+    else:
+        gates = [
+            _minimum("fitness", metrics.fitness, thresholds.min_fitness),
+            _minimum("sharpe", metrics.sharpe, thresholds.min_sharpe),
+        ]
     if metrics.turnover is None:
         gates.append(GateResult("turnover", "unknown", "metric not available"))
     else:
@@ -146,6 +174,28 @@ def evaluate(metrics: NormalizedMetrics, thresholds: GateThresholds | None = Non
                 f"{metrics.self_correlation:g} < {thresholds.max_self_correlation:g}",
             )
         )
+    failed_checks = []
+    unknown_checks = []
+    for check in metrics.platform_checks:
+        raw_value = _first(check, "result", "status", "value", "passed")
+        value = str(raw_value if raw_value is not None else "").strip().lower()
+        name = str(_first(check, "name", "test", "check") or "platform check")
+        if value in {"fail", "failed", "false", "not passed"}:
+            failed_checks.append(name)
+        elif value not in {"pass", "passed", "true", "success"}:
+            unknown_checks.append(name)
+    if failed_checks:
+        gates.append(GateResult("platform_checks", "fail", ", ".join(failed_checks)))
+    elif unknown_checks or not metrics.platform_checks:
+        gates.append(
+            GateResult(
+                "platform_checks",
+                "unknown",
+                ", ".join(unknown_checks) if unknown_checks else "BRAIN platform check results unavailable",
+            )
+        )
+    else:
+        gates.append(GateResult("platform_checks", "pass", f"{len(metrics.platform_checks)} checks passed"))
 
     statuses = {gate.status for gate in gates}
     status = "passed" if statuses == {"pass"} else "rejected" if "fail" in statuses else "needs_review"

@@ -364,6 +364,10 @@ Implemented project-side:
 - result normalization, evaluation gates, regional/category ranking;
 - attachment jobs, chat bridge, retrieval index, batch worker, and regression tests.
 - local Streamlit UI and idempotent runtime setup script.
+- local retrieval over saved BRAIN guidance, papers, and cached Alpha outcomes; only training-split metrics enter optimization context.
+- bidirectional Python Alpha screening for price momentum and reversal, with controlled horizon, skip-recent-month, and volatility-scaled variants.
+- result hydration from cached Alpha IDs, training-only metric selection, BRAIN check retrieval, quota-header monitoring, and early stop after a candidate clears the configured gates.
+- a research-wide duplicate cache and a per-paper ceiling of 50 simulation attempts; follow-up decay/truncation variants are generated only when training Sharpe shows a positive signal.
 
 Remaining external step:
 
@@ -384,3 +388,5 @@ The pipeline is successful when a new paper can be processed into a reproducible
 - which next experiments are justified by the evidence.
 
 Passing requirements is an empirical outcome, not something the language model can guarantee in advance.
+
+The bounded search stops when an Alpha passes, quota reaches the safety floor, no training signal justifies more variants, or the per-paper cap is reached. The holdout remains reserved for final confirmation and never steers candidate generation.

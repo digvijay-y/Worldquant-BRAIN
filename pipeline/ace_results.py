@@ -11,6 +11,7 @@ def collect_live_results(
     candidates: list[AlphaCandidate],
     alpha_ids: dict[str, str],
     *,
+    session: object | None = None,
     check_submission: bool = True,
     check_self_corr: bool = True,
     get_pnl: bool = False,
@@ -24,7 +25,7 @@ def collect_live_results(
 
     import ace_lib as ace
 
-    session = ace.start_session()
+    session = session or ace.start_session()
     results: list[dict[str, Any]] = []
     for candidate in candidates:
         alpha_id = alpha_ids.get(candidate.candidate_id, "")

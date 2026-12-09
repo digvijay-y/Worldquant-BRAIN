@@ -1,0 +1,26 @@
+{
+  "job_id": "job_20261109T121227Z_ed02251ff8152b78",
+  "attachment": "research/inbox/job_20261109T121227Z_ed02251ff8152b78/tmpbjxtc212.pdf",
+  "source_name": "tmpbjxtc212.pdf",
+  "provider": "chatgpt_app",
+  "model": "chatgpt-app-handoff",
+  "regions": [
+    "USA",
+    "EUR",
+    "GLB",
+    "CHN"
+  ],
+  "categories": [
+    "momentum",
+    "reversal",
+    "value",
+    "quality",
+    "volatility",
+    "event",
+    "alternative_data",
+    "fundamental"
+  ],
+  "status": "dry_run_ready",
+  "created_at": "2026-11-09T12:12:27.998375+00:00",
+  "result": "research/inbox/job_20261109T121227Z_ed02251ff8152b78/dry_run.json"
+}

@@ -1,0 +1,147 @@
+{
+  "a8d02cc619903880232cd0f336cb83cb7767fb26deb5c59a4a0fc9e3c59febeb": {
+    "alpha_hash": "a8d02cc619903880232cd0f336cb83cb7767fb26deb5c59a4a0fc9e3c59febeb",
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "paper_id": "paper_f5fb12853d98a0aa",
+    "alpha_id": null,
+    "status": "error",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SUBINDUSTRY",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "unitHandling": "VERIFY",
+        "nanHandling": "OFF",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 5,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 5:\n        current = prices[-1]\n        past = prices[-1 - 5]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    }
+  },
+  "1a20cbfb6e57bea4801e22d4debbf92b1e8c507221809189d438f3aacf89f33d": {
+    "alpha_hash": "1a20cbfb6e57bea4801e22d4debbf92b1e8c507221809189d438f3aacf89f33d",
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "paper_id": "paper_f5fb12853d98a0aa",
+    "alpha_id": null,
+    "status": "error",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "EUR",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SUBINDUSTRY",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "unitHandling": "VERIFY",
+        "nanHandling": "OFF",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 5,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 5:\n        current = prices[-1]\n        past = prices[-1 - 5]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    }
+  },
+  "3bf760bf7a5b8b38c36f27f985bbd210dbc93e19a7924b644b6322e9304a60fd": {
+    "alpha_hash": "3bf760bf7a5b8b38c36f27f985bbd210dbc93e19a7924b644b6322e9304a60fd",
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "paper_id": "paper_f5fb12853d98a0aa",
+    "alpha_id": null,
+    "status": "error",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "GLB",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SUBINDUSTRY",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "unitHandling": "VERIFY",
+        "nanHandling": "OFF",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 5,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 5:\n        current = prices[-1]\n        past = prices[-1 - 5]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    }
+  },
+  "9352246fa4afc85a96a909678d86ea30390882d5f7e8135ffb753cb1613e38d9": {
+    "alpha_hash": "9352246fa4afc85a96a909678d86ea30390882d5f7e8135ffb753cb1613e38d9",
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "paper_id": "paper_f5fb12853d98a0aa",
+    "alpha_id": null,
+    "status": "error",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "CHN",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SUBINDUSTRY",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "unitHandling": "VERIFY",
+        "nanHandling": "OFF",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 5,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 5:\n        current = prices[-1]\n        past = prices[-1 - 5]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    }
+  },
+  "29d1cdc61919fa9c674c9cbc35737bdbc22a04b947153574bd420e0cb1a1c130": {
+    "alpha_hash": "29d1cdc61919fa9c674c9cbc35737bdbc22a04b947153574bd420e0cb1a1c130",
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "paper_id": "paper_f5fb12853d98a0aa",
+    "alpha_id": null,
+    "status": "error",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SUBINDUSTRY",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "unitHandling": "VERIFY",
+        "nanHandling": "OFF",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 10,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 10:\n        current = prices[-1]\n        past = prices[-1 - 10]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    }
+  }
+}

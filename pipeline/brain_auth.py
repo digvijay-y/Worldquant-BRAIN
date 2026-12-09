@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field as dataclass_field
+import sys
 import threading
+from types import ModuleType
 
 import ace_lib as ace
 
@@ -24,27 +26,45 @@ class PendingBrainBiometric:
 # Keep the authenticated HTTP session in the server process so a browser
 # refresh/new Streamlit websocket can reuse it.  Never write this object (or
 # its cookies) to the durable UI-state file.
-_current_login: BrainLogin | None = None
-_current_login_lock = threading.Lock()
+@dataclass
+class _LoginStore:
+    login: BrainLogin | None = None
+    lock: threading.Lock = dataclass_field(default_factory=threading.Lock)
+
+
+# Keep the store outside Streamlit's cache and this module's globals. A browser
+# refresh clears st.session_state, while a Streamlit code reload may replace a
+# cached function. The private module survives both within the same process.
+_STORE_MODULE = "_worldquant_brain_in_memory_login_store"
+
+
+def _login_store() -> _LoginStore:
+    holder = sys.modules.get(_STORE_MODULE)
+    if holder is None:
+        holder = ModuleType(_STORE_MODULE)
+        holder.store = _LoginStore()
+        holder = sys.modules.setdefault(_STORE_MODULE, holder)
+    return holder.store
 
 
 def current_login() -> BrainLogin | None:
     """Return the in-memory BRAIN login, if this app process still has one."""
-    with _current_login_lock:
-        return _current_login
+    store = _login_store()
+    with store.lock:
+        return store.login
 
 
 def clear_login() -> None:
     """Forget the in-memory login without persisting or logging its session."""
-    global _current_login
-    with _current_login_lock:
-        _current_login = None
+    store = _login_store()
+    with store.lock:
+        store.login = None
 
 
 def _remember(login_state: BrainLogin) -> BrainLogin:
-    global _current_login
-    with _current_login_lock:
-        _current_login = login_state
+    store = _login_store()
+    with store.lock:
+        store.login = login_state
     return login_state
 
 

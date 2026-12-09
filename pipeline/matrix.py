@@ -18,10 +18,21 @@ def expand_candidates(
     neutralizations = neutralizations or ["SUBINDUSTRY"]
     expanded: list[AlphaCandidate] = []
     for candidate in candidates:
-        for region in regions:
-            for universe in universes:
+        if candidate.language == "PYTHON":
+            # The live Python endpoint currently accepts the USA/TOP3000
+            # combination confirmed by BRAIN validation. Other region and
+            # universe combinations must be verified before expansion.
+            candidate_regions = [region for region in regions if region == "USA"]
+            candidate_universes = [universe for universe in universes if universe == "TOP3000"]
+            candidate_neutralizations = ["SECTOR"]
+        else:
+            candidate_regions = regions
+            candidate_universes = universes
+            candidate_neutralizations = neutralizations
+        for region in candidate_regions:
+            for universe in candidate_universes:
                 for delay in delays:
-                    for neutralization in neutralizations:
+                    for neutralization in candidate_neutralizations:
                         suffix = f"_{region}_{universe}_d{delay}_{neutralization}"
                         expanded.append(
                             replace(

@@ -1,7 +1,7 @@
 {
   "fields": {
     "returns": {
-      "aliases": ["daily returns"],
+      "aliases": ["daily returns", "Daily stock returns"],
       "source": "docs/Brain Python Alphas _ WorldQuant BRAIN.htm",
       "notes": "Documented example matrix field; verify availability for the selected region and universe before simulation."
     },

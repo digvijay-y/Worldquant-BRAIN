@@ -72,3 +72,77 @@ def search(index: list[DocumentChunk], query: str, *, top_k: int = 5) -> list[Do
             scored.append((overlap + title_bonus * 2, chunk))
     scored.sort(key=lambda item: (-item[0], item[1].chunk_id))
     return [chunk for _, chunk in scored[:top_k]]
+
+
+def retrieve_reference_context(
+    query: str,
+    *,
+    roots: tuple[str | Path, ...] = ("docs", "research/papers"),
+    exclude_path: str | Path | None = None,
+    top_k: int = 6,
+) -> list[DocumentChunk]:
+    """Retrieve local research and BRAIN guidance, excluding the input paper."""
+
+    excluded = Path(exclude_path).resolve() if exclude_path else None
+    paths: list[Path] = []
+    for root_value in roots:
+        root = Path(root_value)
+        if not root.exists():
+            continue
+        paths.extend(
+            path
+            for path in root.rglob("*")
+            if path.is_file()
+            and path.suffix.lower() in {".html", ".htm", ".md", ".markdown", ".txt"}
+            and (excluded is None or path.resolve() != excluded)
+            and "_files" not in path.parts
+        )
+    return search(build_index(sorted(set(paths))), query, top_k=top_k)
+
+
+def retrieve_experiment_context(
+    query: str,
+    *,
+    cache_path: str | Path = "research/candidate_cache.json",
+    top_k: int = 5,
+) -> list[DocumentChunk]:
+    """Retrieve prior training-split outcomes as qualitative search memory.
+
+    Holdout/test metrics are deliberately excluded so they cannot steer
+    candidate generation.
+    """
+
+    path = Path(cache_path)
+    if not path.exists():
+        return []
+    try:
+        records = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    chunks: list[DocumentChunk] = []
+    for alpha_hash, record in records.items():
+        evaluation = record.get("evaluation") or {}
+        metrics = evaluation.get("metrics") or {}
+        if metrics.get("selection_split") != "train":
+            continue
+        payload = record.get("payload") or {}
+        expression = payload.get("regular", "")
+        settings = payload.get("settings", {})
+        summary = (
+            f"Prior BRAIN experiment {record.get('candidate_id', alpha_hash)}; "
+            f"status={evaluation.get('status', record.get('status', 'unknown'))}; "
+            f"region={settings.get('region', '')}; universe={settings.get('universe', '')}; "
+            f"language={settings.get('language', '')}; "
+            f"training Sharpe={metrics.get('sharpe')}; training fitness={metrics.get('fitness')}; "
+            f"training turnover={metrics.get('turnover')}; expression={expression}"
+        )
+        chunks.append(
+            DocumentChunk(
+                chunk_id=f"experiment:{alpha_hash[:12]}",
+                source=str(path),
+                title="Prior training-split Alpha experiment",
+                text=summary,
+                tokens=_tokens(summary),
+            )
+        )
+    return search(chunks, query, top_k=top_k)

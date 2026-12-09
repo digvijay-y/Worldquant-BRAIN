@@ -1,0 +1,24 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:1.5b",
+  "regions": [
+    "USA",
+    "EUR",
+    "GLB",
+    "CHN"
+  ],
+  "target_asi_theme": false,
+  "categories": [
+    "momentum",
+    "reversal",
+    "value",
+    "quality",
+    "volatility",
+    "event",
+    "alternative_data",
+    "fundamental"
+  ],
+  "latest_result_path": "research/inbox/pilot_paper_8ec3f7764cce7c62/dry_run.json",
+  "latest_job_dir": "research/inbox/pilot_paper_8ec3f7764cce7c62",
+  "chatgpt_handoff_path": "research/inbox/job_20261109T145656Z_ed02251ff8152b78/chatgpt_handoff_prompt.txt"
+}

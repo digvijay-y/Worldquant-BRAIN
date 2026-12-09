@@ -1,0 +1,25 @@
+{
+  "job_id": "job_20261109T141853Z_ed02251ff8152b78",
+  "attachment": "research/inbox/job_20261109T141853Z_ed02251ff8152b78/tmp6m1vboib.pdf",
+  "source_name": "tmp6m1vboib.pdf",
+  "provider": "chatgpt_app",
+  "model": "chatgpt-app-handoff",
+  "regions": [
+    "USA",
+    "EUR",
+    "GLB",
+    "CHN"
+  ],
+  "categories": [
+    "momentum",
+    "reversal",
+    "value",
+    "quality",
+    "volatility",
+    "event",
+    "alternative_data",
+    "fundamental"
+  ],
+  "status": "received",
+  "created_at": "2026-11-09T14:18:53.349548+00:00"
+}

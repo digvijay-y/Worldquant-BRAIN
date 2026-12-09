@@ -17,6 +17,10 @@ def create_attachment_job(
     model: str = "gpt-6.1-sol",
     regions: list[str] | None = None,
     categories: list[str] | None = None,
+    universes: list[str] | None = None,
+    delays: list[int] | None = None,
+    target_theme: str = "",
+    slm_proposal: bool = False,
 ) -> Path:
     """Copy an attachment into a reproducible job directory and write a manifest."""
 
@@ -36,6 +40,10 @@ def create_attachment_job(
         "provider": provider,
         "model": model,
         "regions": regions or ["USA"],
+        "universes": universes or ["TOP3000"],
+        "delays": delays or [1],
+        "target_theme": target_theme,
+        "slm_proposal": slm_proposal,
         "categories": categories or [],
         "status": "received",
         "created_at": datetime.now(timezone.utc).isoformat(),

@@ -1,0 +1,1922 @@
+[
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "Python Alpha settings need a fresh dry run; only USA/TOP3000/SECTOR is enabled.",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "Python Alpha settings need a fresh dry run; only USA/TOP3000/SECTOR is enabled.",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "Python Alpha settings need a fresh dry run; only USA/TOP3000/SECTOR is enabled.",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "Python Alpha settings need a fresh dry run; only USA/TOP3000/SECTOR is enabled.",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "Python Alpha settings need a fresh dry run; only USA/TOP3000/SECTOR is enabled.",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d10_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d10_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d10_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d20_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d20_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d20_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d20_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d60_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d60_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d60_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d60_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d120_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d120_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d120_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d120_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d260_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d260_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d260_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d260_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d10_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d10_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d10_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d20_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d20_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d20_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d20_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d60_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d60_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d60_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d60_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d120_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d120_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d120_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d120_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d260_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d260_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d260_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h002_py_close_d260_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d10_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d10_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d10_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d20_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d20_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d20_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d20_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d60_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d60_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d60_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d60_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d120_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d120_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d120_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d120_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d260_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d260_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d260_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h003_py_close_d260_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d10_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d10_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d10_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d20_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d20_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d20_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d20_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d60_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d60_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d60_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d60_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d120_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d120_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d120_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d120_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d260_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d260_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d260_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h004_py_close_d260_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d10_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d10_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d10_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d20_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d20_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d20_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d20_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d60_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d60_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d60_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d60_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d120_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d120_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d120_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d120_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d260_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d260_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d260_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h005_py_close_d260_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d10_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d10_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d10_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d20_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d20_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d20_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d20_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d60_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d60_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d60_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d60_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d120_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d120_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d120_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d120_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d260_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d260_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d260_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h006_py_close_d260_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d10_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d10_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d10_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d20_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d20_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d20_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d20_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d60_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d60_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d60_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d60_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d120_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d120_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d120_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d120_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d260_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d260_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d260_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h007_py_close_d260_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d10_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d10_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d10_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d20_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d20_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d20_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d20_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d60_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d60_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d60_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d60_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d120_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d120_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d120_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d120_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d260_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d260_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d260_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h008_py_close_d260_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d10_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d10_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d10_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d20_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d20_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d20_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d20_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d60_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d60_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d60_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d60_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d120_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d120_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d120_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d120_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d260_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d260_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d260_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h009_py_close_d260_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d10_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d10_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d10_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d20_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d20_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d20_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d20_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d60_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d60_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d60_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d60_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d120_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d120_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d120_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d120_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d260_USA_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d260_EUR_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d260_GLB_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_f5fb12853d98a0aa_h010_py_close_d260_CHN_TOP3000_d1_SUBINDUSTRY",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  }
+]

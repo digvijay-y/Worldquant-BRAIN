@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+from urllib.parse import urlparse
 from dataclasses import dataclass
 from typing import Any
 
@@ -74,8 +75,55 @@ class MistralChatProvider:
         return _mistral_text(response)
 
 
+class OllamaProvider:
+    """Local Ollama JSON generation for the existing extraction contract."""
+
+    def __init__(self, config: ProviderConfig, base_url: str = "http://127.0.0.1:11434"):
+        parsed = urlparse(base_url)
+        if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
+            raise ProviderError("Ollama must use a local HTTP endpoint.")
+        self.config = config
+        self.base_url = base_url.rstrip("/")
+
+    def generate(self, prompt: str) -> str:
+        return self._request(prompt, EXTRACTION_SCHEMA)
+
+    def propose_expression(self, prompt: str) -> str:
+        payload = json.loads(self._request(prompt, {
+            "type": "object", "properties": {"expression": {"type": "string"}},
+            "required": ["expression"], "additionalProperties": False,
+        }))
+        expression = payload.get("expression")
+        if not isinstance(expression, str):
+            raise ProviderError("Local model did not return an expression string.")
+        return expression.strip()
+
+    def _request(self, prompt: str, output_schema: dict[str, Any]) -> str:
+        try:
+            response = requests.post(
+                self.base_url + "/api/generate",
+                json={"model": self.config.model, "prompt": prompt, "format": output_schema, "stream": False,
+                      "keep_alive": 0,
+                      "options": {"temperature": 0, "num_thread": 2, "num_ctx": 4096,
+                                  "num_predict": 1024 if output_schema is EXTRACTION_SCHEMA else 128}},
+                timeout=self.config.timeout_seconds,
+            )
+        except requests.RequestException as exc:
+            raise ProviderError(f"Local Ollama request failed: {exc}") from exc
+        payload = _json_response(response)
+        content = payload.get("response")
+        if not isinstance(content, str):
+            raise ProviderError("Ollama response did not contain generated text.")
+        return content
+
+
 def provider_from_environment(name: str, model: str | None = None, api_key: str | None = None):
     normalized = name.lower()
+    if normalized == "ollama":
+        return OllamaProvider(
+            ProviderConfig(provider="ollama", model=model or "qwen2.5:1.5b", api_key=""),
+            base_url=os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
+        )
     if normalized == "openai":
         resolved_api_key = api_key or os.environ.get("OPENAI_API_KEY", "")
         if not resolved_api_key:
@@ -90,7 +138,7 @@ def provider_from_environment(name: str, model: str | None = None, api_key: str 
         return MistralChatProvider(
             ProviderConfig(provider="mistral", model=model or "mistral-large-latest", api_key=resolved_api_key)
         )
-    raise ProviderError(f"Unsupported provider: {name}. Use openai or mistral.")
+    raise ProviderError(f"Unsupported provider: {name}. Use openai, mistral, or ollama.")
 
 
 def _json_response(response: requests.Response) -> dict[str, Any]:

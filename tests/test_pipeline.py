@@ -75,7 +75,7 @@ class PipelineTests(unittest.TestCase):
             "simulate_data": {"settings": {"region": "USA"}},
             "is_stats": {"fitness": 1.8, "sharpe": 2.1, "turnover": 0.2},
         }
-        self.assertEqual(evaluate(normalize_result(raw, category="momentum")).status, "passed")
+        self.assertEqual(evaluate(normalize_result(raw, category="momentum")).status, "needs_review")
 
 
 if __name__ == "__main__":

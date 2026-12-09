@@ -879,13 +879,27 @@ def simulate_single_alpha(
     s = check_session_and_relogin(s)
     simulate_response = start_simulation(s, simulate_data)
     simulation_result = simulation_progress(s, simulate_response)
+    quota_headers = {
+        name: simulate_response.headers.get(name)
+        for name in ("X-Ratelimit-Limit", "X-Ratelimit-Remaining", "X-Ratelimit-Reset")
+        if simulate_response.headers.get(name) is not None
+    }
+    response_metadata = {
+        "submission_http_status": simulate_response.status_code,
+        "quota_headers": quota_headers,
+        "submission_error": simulate_response.text[:1000] if simulate_response.status_code // 100 != 2 else "",
+    }
 
     if not simulation_result["completed"]:
-        return {"alpha_id": None, "simulate_data": simulate_data}
-    set_alpha_properties(s, simulation_result["result"]["id"])
+        return {"alpha_id": None, "simulate_data": simulate_data, **response_metadata}
+    try:
+        set_alpha_properties(s, simulation_result["result"]["id"])
+    except Exception as exc:
+        logger.warning("Could not set properties for completed alpha %s: %s", simulation_result["result"]["id"], exc)
     return {
         "alpha_id": simulation_result["result"]["id"],
         "simulate_data": simulate_data,
+        **response_metadata,
     }
 
 

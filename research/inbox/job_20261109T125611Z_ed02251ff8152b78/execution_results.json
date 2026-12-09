@@ -1,0 +1,482 @@
+[
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "action": "submit",
+    "status": "completed",
+    "alpha_id": "wpQdkpAx",
+    "reason": "",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "action": "submit",
+    "status": "completed",
+    "alpha_id": "Xg93Aqa8",
+    "reason": "",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "action": "submit",
+    "status": "completed",
+    "alpha_id": "1YN8AJe6",
+    "reason": "",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "action": "submit",
+    "status": "completed",
+    "alpha_id": "78L5RzPv",
+    "reason": "",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "action": "submit",
+    "status": "completed",
+    "alpha_id": "d5WMr3rv",
+    "reason": "",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d260_USA_TOP3000_d1_SECTOR",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h002_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h002_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h002_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h002_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h002_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h002_py_close_d260_USA_TOP3000_d1_SECTOR",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h003_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h003_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h003_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h003_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h003_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h003_py_close_d260_USA_TOP3000_d1_SECTOR",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h004_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h004_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h004_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h004_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h004_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h004_py_close_d260_USA_TOP3000_d1_SECTOR",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h005_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h005_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h005_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h005_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h005_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h005_py_close_d260_USA_TOP3000_d1_SECTOR",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h006_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h006_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h006_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h006_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h006_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h006_py_close_d260_USA_TOP3000_d1_SECTOR",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h007_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h007_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h007_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h007_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h007_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h007_py_close_d260_USA_TOP3000_d1_SECTOR",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h008_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h008_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h008_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h008_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h008_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h008_py_close_d260_USA_TOP3000_d1_SECTOR",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h009_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h009_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h009_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h009_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h009_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h009_py_close_d260_USA_TOP3000_d1_SECTOR",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h010_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h010_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h010_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h010_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h010_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "action": "skip",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "duplicate payload",
+    "payload": null
+  },
+  {
+    "candidate_id": "paper_8ec3f7764cce7c62_h010_py_close_d260_USA_TOP3000_d1_SECTOR",
+    "action": "hold",
+    "status": "skipped",
+    "alpha_id": "",
+    "reason": "simulation budget exhausted",
+    "payload": null
+  }
+]

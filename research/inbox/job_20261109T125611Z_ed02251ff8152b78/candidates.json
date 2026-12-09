@@ -1,0 +1,3243 @@
+{
+  "a8d02cc619903880232cd0f336cb83cb7767fb26deb5c59a4a0fc9e3c59febeb": {
+    "alpha_hash": "a8d02cc619903880232cd0f336cb83cb7767fb26deb5c59a4a0fc9e3c59febeb",
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_USA_TOP3000_d1_SUBINDUSTRY",
+    "paper_id": "paper_f5fb12853d98a0aa",
+    "alpha_id": null,
+    "status": "error",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SUBINDUSTRY",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "unitHandling": "VERIFY",
+        "nanHandling": "OFF",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 5,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 5:\n        current = prices[-1]\n        past = prices[-1 - 5]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    }
+  },
+  "1a20cbfb6e57bea4801e22d4debbf92b1e8c507221809189d438f3aacf89f33d": {
+    "alpha_hash": "1a20cbfb6e57bea4801e22d4debbf92b1e8c507221809189d438f3aacf89f33d",
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_EUR_TOP3000_d1_SUBINDUSTRY",
+    "paper_id": "paper_f5fb12853d98a0aa",
+    "alpha_id": null,
+    "status": "error",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "EUR",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SUBINDUSTRY",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "unitHandling": "VERIFY",
+        "nanHandling": "OFF",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 5,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 5:\n        current = prices[-1]\n        past = prices[-1 - 5]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    }
+  },
+  "3bf760bf7a5b8b38c36f27f985bbd210dbc93e19a7924b644b6322e9304a60fd": {
+    "alpha_hash": "3bf760bf7a5b8b38c36f27f985bbd210dbc93e19a7924b644b6322e9304a60fd",
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_GLB_TOP3000_d1_SUBINDUSTRY",
+    "paper_id": "paper_f5fb12853d98a0aa",
+    "alpha_id": null,
+    "status": "error",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "GLB",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SUBINDUSTRY",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "unitHandling": "VERIFY",
+        "nanHandling": "OFF",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 5,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 5:\n        current = prices[-1]\n        past = prices[-1 - 5]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    }
+  },
+  "9352246fa4afc85a96a909678d86ea30390882d5f7e8135ffb753cb1613e38d9": {
+    "alpha_hash": "9352246fa4afc85a96a909678d86ea30390882d5f7e8135ffb753cb1613e38d9",
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d5_CHN_TOP3000_d1_SUBINDUSTRY",
+    "paper_id": "paper_f5fb12853d98a0aa",
+    "alpha_id": null,
+    "status": "error",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "CHN",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SUBINDUSTRY",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "unitHandling": "VERIFY",
+        "nanHandling": "OFF",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 5,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 5:\n        current = prices[-1]\n        past = prices[-1 - 5]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    }
+  },
+  "29d1cdc61919fa9c674c9cbc35737bdbc22a04b947153574bd420e0cb1a1c130": {
+    "alpha_hash": "29d1cdc61919fa9c674c9cbc35737bdbc22a04b947153574bd420e0cb1a1c130",
+    "candidate_id": "paper_f5fb12853d98a0aa_h001_py_close_d10_USA_TOP3000_d1_SUBINDUSTRY",
+    "paper_id": "paper_f5fb12853d98a0aa",
+    "alpha_id": null,
+    "status": "error",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SUBINDUSTRY",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "unitHandling": "VERIFY",
+        "nanHandling": "OFF",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 10,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 10:\n        current = prices[-1]\n        past = prices[-1 - 10]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    }
+  },
+  "42370da3e281f9d6a5a78a6cb8229558a31a42226fbdd3c6a4356149bfa0a1af": {
+    "alpha_hash": "42370da3e281f9d6a5a78a6cb8229558a31a42226fbdd3c6a4356149bfa0a1af",
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d5_USA_TOP3000_d1_SECTOR",
+    "paper_id": "paper_8ec3f7764cce7c62",
+    "alpha_id": "wpQdkpAx",
+    "status": "submitted",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SECTOR",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 5,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 5:\n        current = prices[-1]\n        past = prices[-1 - 5]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    },
+    "evaluation": {
+      "status": "rejected",
+      "metrics": {
+        "alpha_id": "wpQdkpAx",
+        "region": "USA",
+        "category": "unclassified",
+        "universe": "TOP3000",
+        "delay": 1,
+        "fitness": -0.35,
+        "sharpe": -0.59,
+        "returns": -0.069,
+        "turnover": 0.1926,
+        "margin": -0.000717,
+        "drawdown": 0.6867,
+        "max_weight": null,
+        "self_correlation": null,
+        "sub_universe_sharpe": null,
+        "realization_horizon": null,
+        "selection_split": "train",
+        "platform_checks": [
+          {
+            "name": "LOW_SHARPE",
+            "result": "FAIL",
+            "limit": 1.58,
+            "value": -0.53,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "LOW_FITNESS",
+            "result": "FAIL",
+            "limit": 1.0,
+            "value": -0.3,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "LOW_TURNOVER",
+            "result": "PASS",
+            "limit": 0.01,
+            "value": 0.1921,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "HIGH_TURNOVER",
+            "result": "PASS",
+            "limit": 0.7,
+            "value": 0.1921,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "CONCENTRATED_WEIGHT",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "LOW_SUB_UNIVERSE_SHARPE",
+            "result": "FAIL",
+            "limit": -0.23,
+            "value": -0.46,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "CLUSTER_TEST",
+            "result": "WARNING",
+            "limit": 1.58,
+            "value": -0.45,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "SELF_CORRELATION",
+            "result": "PENDING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "DATA_DIVERSITY",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "PROD_CORRELATION",
+            "result": "PENDING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "REGULAR_SUBMISSION",
+            "result": "PASS",
+            "limit": 4.0,
+            "value": 0.0,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "LOW_2Y_SHARPE",
+            "result": "FAIL",
+            "limit": 1.58,
+            "value": -0.18,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "MATCHES_COMPETITION",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": [
+              {
+                "id": "AQP202612",
+                "name": "Alpha Quality Project December 2026"
+              },
+              {
+                "id": "CAC2026",
+                "name": "China Alpha Competition"
+              }
+            ],
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "MATCHES_PYRAMID",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": 1.0,
+            "multiplier": 1.1,
+            "pyramids": [
+              {
+                "name": "USA/D1/PV",
+                "multiplier": 1.1
+              }
+            ],
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "MATCHES_THEMES",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": 2.1,
+            "pyramids": NaN,
+            "themes": [
+              {
+                "id": "M4ZYQYD",
+                "multiplier": 2.0,
+                "name": "USA/D1 turnover 15...30% Theme"
+              },
+              {
+                "id": "0DG7JD1",
+                "multiplier": 1.1,
+                "name": "USA/D1/PV Pyramid Theme"
+              }
+            ],
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "MATCHES_THEMES",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": [
+              {
+                "id": "lyvROvy",
+                "multiplier": 1.0,
+                "name": "ASI/D1 Power Pool Dec`26"
+              }
+            ],
+            "alpha_id": "wpQdkpAx"
+          },
+          {
+            "name": "OSMOSIS_ALLOCATION",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "wpQdkpAx"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "name": "fitness",
+          "status": "fail",
+          "reason": "-0.35 >= 1"
+        },
+        {
+          "name": "sharpe",
+          "status": "fail",
+          "reason": "-0.59 >= 2"
+        },
+        {
+          "name": "turnover",
+          "status": "pass",
+          "reason": "0.01 < 0.1926 < 0.7"
+        },
+        {
+          "name": "platform_checks",
+          "status": "fail",
+          "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, LOW_2Y_SHARPE"
+        }
+      ]
+    },
+    "result": {
+      "alpha_id": "wpQdkpAx",
+      "simulate_data": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "maxTrade": "ON",
+          "language": "PYTHON",
+          "visualization": false,
+          "lookback": 5,
+          "maxPosition": "OFF"
+        },
+        "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 5:\n        current = prices[-1]\n        past = prices[-1 - 5]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+      },
+      "is_stats": [
+        {
+          "pnl": -6267821,
+          "bookSize": 20000000,
+          "longCount": 1543,
+          "shortCount": 1586,
+          "turnover": 0.1921,
+          "returns": -0.0628,
+          "drawdown": 0.7052,
+          "margin": -0.000654,
+          "sharpe": -0.53,
+          "fitness": -0.3,
+          "startDate": "2014-01-01",
+          "riskNeutralized": {
+            "pnl": -3224489,
+            "bookSize": 20000000,
+            "longCount": 1543,
+            "shortCount": 1586,
+            "turnover": 0.1921,
+            "returns": -0.0323,
+            "drawdown": 0.3311,
+            "margin": -0.000336,
+            "fitness": -0.77,
+            "sharpe": -1.89
+          },
+          "alpha_id": "wpQdkpAx"
+        }
+      ],
+      "pnl": null,
+      "stats": null,
+      "is_tests": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.58,
+          "value": -0.53,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": -0.3,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1921,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1921,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": -0.23,
+          "value": -0.46,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "limit": 1.58,
+          "value": -0.45,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "DATA_DIVERSITY",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "PROD_CORRELATION",
+          "result": "PENDING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "REGULAR_SUBMISSION",
+          "result": "PASS",
+          "limit": 4.0,
+          "value": 0.0,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "LOW_2Y_SHARPE",
+          "result": "FAIL",
+          "limit": 1.58,
+          "value": -0.18,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": [
+            {
+              "id": "AQP202612",
+              "name": "Alpha Quality Project December 2026"
+            },
+            {
+              "id": "CAC2026",
+              "name": "China Alpha Competition"
+            }
+          ],
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "MATCHES_PYRAMID",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": 1.0,
+          "multiplier": 1.1,
+          "pyramids": [
+            {
+              "name": "USA/D1/PV",
+              "multiplier": 1.1
+            }
+          ],
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "MATCHES_THEMES",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": 2.1,
+          "pyramids": NaN,
+          "themes": [
+            {
+              "id": "M4ZYQYD",
+              "multiplier": 2.0,
+              "name": "USA/D1 turnover 15...30% Theme"
+            },
+            {
+              "id": "0DG7JD1",
+              "multiplier": 1.1,
+              "name": "USA/D1/PV Pyramid Theme"
+            }
+          ],
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "MATCHES_THEMES",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": [
+            {
+              "id": "lyvROvy",
+              "multiplier": 1.0,
+              "name": "ASI/D1 Power Pool Dec`26"
+            }
+          ],
+          "alpha_id": "wpQdkpAx"
+        },
+        {
+          "name": "OSMOSIS_ALLOCATION",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "wpQdkpAx"
+        }
+      ],
+      "train": {
+        "pnl": -5847007,
+        "bookSize": 20000000,
+        "longCount": 1537,
+        "shortCount": 1584,
+        "turnover": 0.1926,
+        "returns": -0.069,
+        "drawdown": 0.6867,
+        "margin": -0.000717,
+        "fitness": -0.35,
+        "sharpe": -0.59,
+        "startDate": "2014-01-01",
+        "riskNeutralized": {
+          "pnl": -2744695,
+          "bookSize": 20000000,
+          "longCount": 1537,
+          "shortCount": 1584,
+          "turnover": 0.1926,
+          "returns": -0.0324,
+          "drawdown": 0.2808,
+          "margin": -0.000337,
+          "fitness": -0.78,
+          "sharpe": -1.9
+        }
+      },
+      "test": {
+        "pnl": -345289,
+        "bookSize": 20000000,
+        "longCount": 1574,
+        "shortCount": 1596,
+        "turnover": 0.1889,
+        "returns": -0.0228,
+        "drawdown": 0.1168,
+        "margin": -0.000241,
+        "fitness": -0.07,
+        "sharpe": -0.19,
+        "startDate": "2022-06-30",
+        "riskNeutralized": {
+          "pnl": -458697,
+          "bookSize": 20000000,
+          "longCount": 1575,
+          "shortCount": 1595,
+          "turnover": 0.1889,
+          "returns": -0.0303,
+          "drawdown": 0.0527,
+          "margin": -0.00032,
+          "fitness": -0.68,
+          "sharpe": -1.71
+        }
+      },
+      "category": "unclassified"
+    }
+  },
+  "03587ff5c3ee8a3d0178136eb04326b12ae89049fc62418fe2cd7c8a75cefb16": {
+    "alpha_hash": "03587ff5c3ee8a3d0178136eb04326b12ae89049fc62418fe2cd7c8a75cefb16",
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d10_USA_TOP3000_d1_SECTOR",
+    "paper_id": "paper_8ec3f7764cce7c62",
+    "alpha_id": "Xg93Aqa8",
+    "status": "submitted",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SECTOR",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 10,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 10:\n        current = prices[-1]\n        past = prices[-1 - 10]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    },
+    "evaluation": {
+      "status": "rejected",
+      "metrics": {
+        "alpha_id": "Xg93Aqa8",
+        "region": "USA",
+        "category": "unclassified",
+        "universe": "TOP3000",
+        "delay": 1,
+        "fitness": -0.27,
+        "sharpe": -0.45,
+        "returns": -0.0517,
+        "turnover": 0.1445,
+        "margin": -0.000716,
+        "drawdown": 0.5647,
+        "max_weight": null,
+        "self_correlation": null,
+        "sub_universe_sharpe": null,
+        "realization_horizon": null,
+        "selection_split": "train",
+        "platform_checks": [
+          {
+            "name": "LOW_SHARPE",
+            "result": "FAIL",
+            "limit": 1.58,
+            "value": -0.37,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "LOW_FITNESS",
+            "result": "FAIL",
+            "limit": 1.0,
+            "value": -0.2,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "LOW_TURNOVER",
+            "result": "PASS",
+            "limit": 0.01,
+            "value": 0.1438,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "HIGH_TURNOVER",
+            "result": "PASS",
+            "limit": 0.7,
+            "value": 0.1438,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "CONCENTRATED_WEIGHT",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "LOW_SUB_UNIVERSE_SHARPE",
+            "result": "FAIL",
+            "limit": -0.16,
+            "value": -0.27,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "CLUSTER_TEST",
+            "result": "WARNING",
+            "limit": 1.58,
+            "value": -0.27,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "SELF_CORRELATION",
+            "result": "PENDING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "DATA_DIVERSITY",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "PROD_CORRELATION",
+            "result": "PENDING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "REGULAR_SUBMISSION",
+            "result": "PASS",
+            "limit": 4.0,
+            "value": 0.0,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "LOW_2Y_SHARPE",
+            "result": "FAIL",
+            "limit": 1.58,
+            "value": 0.04,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "MATCHES_COMPETITION",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": [
+              {
+                "id": "AQP202612",
+                "name": "Alpha Quality Project December 2026"
+              },
+              {
+                "id": "CAC2026",
+                "name": "China Alpha Competition"
+              }
+            ],
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "MATCHES_PYRAMID",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": 1.0,
+            "multiplier": 1.1,
+            "pyramids": [
+              {
+                "name": "USA/D1/PV",
+                "multiplier": 1.1
+              }
+            ],
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "MATCHES_THEMES",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": [
+              {
+                "id": "lyvROvy",
+                "multiplier": 1.0,
+                "name": "ASI/D1 Power Pool Dec`26"
+              },
+              {
+                "id": "M4ZYQYD",
+                "multiplier": 2.0,
+                "name": "USA/D1 turnover 15...30% Theme"
+              }
+            ],
+            "alpha_id": "Xg93Aqa8"
+          },
+          {
+            "name": "OSMOSIS_ALLOCATION",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "Xg93Aqa8"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "name": "fitness",
+          "status": "fail",
+          "reason": "-0.27 >= 1"
+        },
+        {
+          "name": "sharpe",
+          "status": "fail",
+          "reason": "-0.45 >= 2"
+        },
+        {
+          "name": "turnover",
+          "status": "pass",
+          "reason": "0.01 < 0.1445 < 0.7"
+        },
+        {
+          "name": "platform_checks",
+          "status": "fail",
+          "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, LOW_2Y_SHARPE"
+        }
+      ]
+    },
+    "result": {
+      "alpha_id": "Xg93Aqa8",
+      "simulate_data": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "maxTrade": "ON",
+          "language": "PYTHON",
+          "visualization": false,
+          "lookback": 10,
+          "maxPosition": "OFF"
+        },
+        "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 10:\n        current = prices[-1]\n        past = prices[-1 - 10]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+      },
+      "is_stats": [
+        {
+          "pnl": -4219201,
+          "bookSize": 20000000,
+          "longCount": 1551,
+          "shortCount": 1577,
+          "turnover": 0.1438,
+          "returns": -0.0423,
+          "drawdown": 0.5647,
+          "margin": -0.000588,
+          "sharpe": -0.37,
+          "fitness": -0.2,
+          "startDate": "2014-01-01",
+          "riskNeutralized": {
+            "pnl": -2067300,
+            "bookSize": 20000000,
+            "longCount": 1551,
+            "shortCount": 1577,
+            "turnover": 0.1439,
+            "returns": -0.0207,
+            "drawdown": 0.2198,
+            "margin": -0.000288,
+            "fitness": -0.5,
+            "sharpe": -1.32
+          },
+          "alpha_id": "Xg93Aqa8"
+        }
+      ],
+      "pnl": null,
+      "stats": null,
+      "is_tests": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.58,
+          "value": -0.37,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": -0.2,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1438,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1438,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": -0.16,
+          "value": -0.27,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "limit": 1.58,
+          "value": -0.27,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "DATA_DIVERSITY",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "PROD_CORRELATION",
+          "result": "PENDING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "REGULAR_SUBMISSION",
+          "result": "PASS",
+          "limit": 4.0,
+          "value": 0.0,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "LOW_2Y_SHARPE",
+          "result": "FAIL",
+          "limit": 1.58,
+          "value": 0.04,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": [
+            {
+              "id": "AQP202612",
+              "name": "Alpha Quality Project December 2026"
+            },
+            {
+              "id": "CAC2026",
+              "name": "China Alpha Competition"
+            }
+          ],
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "MATCHES_PYRAMID",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": 1.0,
+          "multiplier": 1.1,
+          "pyramids": [
+            {
+              "name": "USA/D1/PV",
+              "multiplier": 1.1
+            }
+          ],
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "MATCHES_THEMES",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": [
+            {
+              "id": "lyvROvy",
+              "multiplier": 1.0,
+              "name": "ASI/D1 Power Pool Dec`26"
+            },
+            {
+              "id": "M4ZYQYD",
+              "multiplier": 2.0,
+              "name": "USA/D1 turnover 15...30% Theme"
+            }
+          ],
+          "alpha_id": "Xg93Aqa8"
+        },
+        {
+          "name": "OSMOSIS_ALLOCATION",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "Xg93Aqa8"
+        }
+      ],
+      "train": {
+        "pnl": -4378460,
+        "bookSize": 20000000,
+        "longCount": 1546,
+        "shortCount": 1574,
+        "turnover": 0.1445,
+        "returns": -0.0517,
+        "drawdown": 0.5647,
+        "margin": -0.000716,
+        "fitness": -0.27,
+        "sharpe": -0.45,
+        "startDate": "2014-01-01",
+        "riskNeutralized": {
+          "pnl": -1637418,
+          "bookSize": 20000000,
+          "longCount": 1546,
+          "shortCount": 1574,
+          "turnover": 0.1445,
+          "returns": -0.0193,
+          "drawdown": 0.169,
+          "margin": -0.000268,
+          "fitness": -0.46,
+          "sharpe": -1.25
+        }
+      },
+      "test": {
+        "pnl": 238843,
+        "bookSize": 20000000,
+        "longCount": 1578,
+        "shortCount": 1593,
+        "turnover": 0.1404,
+        "returns": 0.0158,
+        "drawdown": 0.0948,
+        "margin": 0.000224,
+        "fitness": 0.05,
+        "sharpe": 0.14,
+        "startDate": "2022-06-30",
+        "riskNeutralized": {
+          "pnl": -415522,
+          "bookSize": 20000000,
+          "longCount": 1578,
+          "shortCount": 1592,
+          "turnover": 0.1404,
+          "returns": -0.0274,
+          "drawdown": 0.0548,
+          "margin": -0.00039,
+          "fitness": -0.72,
+          "sharpe": -1.64
+        }
+      },
+      "category": "unclassified"
+    }
+  },
+  "9cc065b9143392392a8c2bda034b0f93713396ab54287c53539cac72740d92fc": {
+    "alpha_hash": "9cc065b9143392392a8c2bda034b0f93713396ab54287c53539cac72740d92fc",
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d20_USA_TOP3000_d1_SECTOR",
+    "paper_id": "paper_8ec3f7764cce7c62",
+    "alpha_id": "1YN8AJe6",
+    "status": "submitted",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SECTOR",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 20,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 20:\n        current = prices[-1]\n        past = prices[-1 - 20]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    },
+    "evaluation": {
+      "status": "rejected",
+      "metrics": {
+        "alpha_id": "1YN8AJe6",
+        "region": "USA",
+        "category": "unclassified",
+        "universe": "TOP3000",
+        "delay": 1,
+        "fitness": -0.29,
+        "sharpe": -0.45,
+        "returns": -0.0523,
+        "turnover": 0.0964,
+        "margin": -0.001085,
+        "drawdown": 0.5414,
+        "max_weight": null,
+        "self_correlation": null,
+        "sub_universe_sharpe": null,
+        "realization_horizon": null,
+        "selection_split": "train",
+        "platform_checks": [
+          {
+            "name": "LOW_SHARPE",
+            "result": "FAIL",
+            "limit": 1.58,
+            "value": -0.4,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "LOW_FITNESS",
+            "result": "FAIL",
+            "limit": 1.0,
+            "value": -0.25,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "LOW_TURNOVER",
+            "result": "PASS",
+            "limit": 0.01,
+            "value": 0.096,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "HIGH_TURNOVER",
+            "result": "PASS",
+            "limit": 0.7,
+            "value": 0.096,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "CONCENTRATED_WEIGHT",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "LOW_SUB_UNIVERSE_SHARPE",
+            "result": "FAIL",
+            "limit": -0.17,
+            "value": -0.32,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "CLUSTER_TEST",
+            "result": "WARNING",
+            "limit": 1.58,
+            "value": -0.41,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "SELF_CORRELATION",
+            "result": "PENDING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "DATA_DIVERSITY",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "PROD_CORRELATION",
+            "result": "PENDING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "REGULAR_SUBMISSION",
+            "result": "PASS",
+            "limit": 4.0,
+            "value": 0.0,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "LOW_2Y_SHARPE",
+            "result": "FAIL",
+            "limit": 1.58,
+            "value": -0.09,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "MATCHES_COMPETITION",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": [
+              {
+                "id": "AQP202612",
+                "name": "Alpha Quality Project December 2026"
+              },
+              {
+                "id": "CAC2026",
+                "name": "China Alpha Competition"
+              }
+            ],
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "MATCHES_PYRAMID",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": 1.0,
+            "multiplier": 1.1,
+            "pyramids": [
+              {
+                "name": "USA/D1/PV",
+                "multiplier": 1.1
+              }
+            ],
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "MATCHES_THEMES",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": [
+              {
+                "id": "lyvROvy",
+                "multiplier": 1.0,
+                "name": "ASI/D1 Power Pool Dec`26"
+              },
+              {
+                "id": "M4ZYQYD",
+                "multiplier": 2.0,
+                "name": "USA/D1 turnover 15...30% Theme"
+              }
+            ],
+            "alpha_id": "1YN8AJe6"
+          },
+          {
+            "name": "OSMOSIS_ALLOCATION",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "1YN8AJe6"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "name": "fitness",
+          "status": "fail",
+          "reason": "-0.29 >= 1"
+        },
+        {
+          "name": "sharpe",
+          "status": "fail",
+          "reason": "-0.45 >= 2"
+        },
+        {
+          "name": "turnover",
+          "status": "pass",
+          "reason": "0.01 < 0.0964 < 0.7"
+        },
+        {
+          "name": "platform_checks",
+          "status": "fail",
+          "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, LOW_2Y_SHARPE"
+        }
+      ]
+    },
+    "result": {
+      "alpha_id": "1YN8AJe6",
+      "simulate_data": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "maxTrade": "ON",
+          "language": "PYTHON",
+          "visualization": false,
+          "lookback": 20,
+          "maxPosition": "OFF"
+        },
+        "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 20:\n        current = prices[-1]\n        past = prices[-1 - 20]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+      },
+      "is_stats": [
+        {
+          "pnl": -4682494,
+          "bookSize": 20000000,
+          "longCount": 1558,
+          "shortCount": 1562,
+          "turnover": 0.096,
+          "returns": -0.0469,
+          "drawdown": 0.5676,
+          "margin": -0.000978,
+          "sharpe": -0.4,
+          "fitness": -0.25,
+          "startDate": "2014-01-01",
+          "riskNeutralized": {
+            "pnl": -1644138,
+            "bookSize": 20000000,
+            "longCount": 1558,
+            "shortCount": 1562,
+            "turnover": 0.096,
+            "returns": -0.0165,
+            "drawdown": 0.1887,
+            "margin": -0.000343,
+            "fitness": -0.38,
+            "sharpe": -1.05
+          },
+          "alpha_id": "1YN8AJe6"
+        }
+      ],
+      "pnl": null,
+      "stats": null,
+      "is_tests": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.58,
+          "value": -0.4,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": -0.25,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.096,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.096,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": -0.17,
+          "value": -0.32,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "limit": 1.58,
+          "value": -0.41,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "DATA_DIVERSITY",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "PROD_CORRELATION",
+          "result": "PENDING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "REGULAR_SUBMISSION",
+          "result": "PASS",
+          "limit": 4.0,
+          "value": 0.0,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "LOW_2Y_SHARPE",
+          "result": "FAIL",
+          "limit": 1.58,
+          "value": -0.09,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": [
+            {
+              "id": "AQP202612",
+              "name": "Alpha Quality Project December 2026"
+            },
+            {
+              "id": "CAC2026",
+              "name": "China Alpha Competition"
+            }
+          ],
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "MATCHES_PYRAMID",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": 1.0,
+          "multiplier": 1.1,
+          "pyramids": [
+            {
+              "name": "USA/D1/PV",
+              "multiplier": 1.1
+            }
+          ],
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "MATCHES_THEMES",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": [
+            {
+              "id": "lyvROvy",
+              "multiplier": 1.0,
+              "name": "ASI/D1 Power Pool Dec`26"
+            },
+            {
+              "id": "M4ZYQYD",
+              "multiplier": 2.0,
+              "name": "USA/D1 turnover 15...30% Theme"
+            }
+          ],
+          "alpha_id": "1YN8AJe6"
+        },
+        {
+          "name": "OSMOSIS_ALLOCATION",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "1YN8AJe6"
+        }
+      ],
+      "train": {
+        "pnl": -4429311,
+        "bookSize": 20000000,
+        "longCount": 1553,
+        "shortCount": 1558,
+        "turnover": 0.0964,
+        "returns": -0.0523,
+        "drawdown": 0.5414,
+        "margin": -0.001085,
+        "fitness": -0.29,
+        "sharpe": -0.45,
+        "startDate": "2014-01-01",
+        "riskNeutralized": {
+          "pnl": -1326920,
+          "bookSize": 20000000,
+          "longCount": 1553,
+          "shortCount": 1558,
+          "turnover": 0.0964,
+          "returns": -0.0157,
+          "drawdown": 0.1438,
+          "margin": -0.000325,
+          "fitness": -0.37,
+          "sharpe": -1.03
+        }
+      },
+      "test": {
+        "pnl": -189012,
+        "bookSize": 20000000,
+        "longCount": 1583,
+        "shortCount": 1584,
+        "turnover": 0.0936,
+        "returns": -0.0125,
+        "drawdown": 0.1147,
+        "margin": -0.000266,
+        "fitness": -0.03,
+        "sharpe": -0.1,
+        "startDate": "2022-06-30",
+        "riskNeutralized": {
+          "pnl": -314038,
+          "bookSize": 20000000,
+          "longCount": 1583,
+          "shortCount": 1583,
+          "turnover": 0.0936,
+          "returns": -0.0207,
+          "drawdown": 0.0498,
+          "margin": -0.000443,
+          "fitness": -0.47,
+          "sharpe": -1.16
+        }
+      },
+      "category": "unclassified"
+    }
+  },
+  "0013b13eae08272ff8983ed259e685997f800b6633d65c2ce778344d77e79564": {
+    "alpha_hash": "0013b13eae08272ff8983ed259e685997f800b6633d65c2ce778344d77e79564",
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d60_USA_TOP3000_d1_SECTOR",
+    "paper_id": "paper_8ec3f7764cce7c62",
+    "alpha_id": "78L5RzPv",
+    "status": "submitted",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SECTOR",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 60,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 60:\n        current = prices[-1]\n        past = prices[-1 - 60]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    },
+    "evaluation": {
+      "status": "rejected",
+      "metrics": {
+        "alpha_id": "78L5RzPv",
+        "region": "USA",
+        "category": "unclassified",
+        "universe": "TOP3000",
+        "delay": 1,
+        "fitness": -0.03,
+        "sharpe": -0.1,
+        "returns": -0.0136,
+        "turnover": 0.0498,
+        "margin": -0.000546,
+        "drawdown": 0.4414,
+        "max_weight": null,
+        "self_correlation": null,
+        "sub_universe_sharpe": null,
+        "realization_horizon": null,
+        "selection_split": "train",
+        "platform_checks": [
+          {
+            "name": "LOW_SHARPE",
+            "result": "FAIL",
+            "limit": 1.58,
+            "value": -0.25,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "LOW_FITNESS",
+            "result": "FAIL",
+            "limit": 1.0,
+            "value": -0.13,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "LOW_TURNOVER",
+            "result": "PASS",
+            "limit": 0.01,
+            "value": 0.0499,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "HIGH_TURNOVER",
+            "result": "PASS",
+            "limit": 0.7,
+            "value": 0.0499,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "CONCENTRATED_WEIGHT",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "LOW_SUB_UNIVERSE_SHARPE",
+            "result": "FAIL",
+            "limit": -0.11,
+            "value": -0.26,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "CLUSTER_TEST",
+            "result": "WARNING",
+            "limit": 1.58,
+            "value": -0.11,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "SELF_CORRELATION",
+            "result": "PENDING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "DATA_DIVERSITY",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "PROD_CORRELATION",
+            "result": "PENDING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "REGULAR_SUBMISSION",
+            "result": "PASS",
+            "limit": 4.0,
+            "value": 0.0,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "LOW_2Y_SHARPE",
+            "result": "FAIL",
+            "limit": 1.58,
+            "value": -0.48,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "MATCHES_COMPETITION",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": [
+              {
+                "id": "AQP202612",
+                "name": "Alpha Quality Project December 2026"
+              },
+              {
+                "id": "CAC2026",
+                "name": "China Alpha Competition"
+              }
+            ],
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "MATCHES_PYRAMID",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": 1.0,
+            "multiplier": 1.1,
+            "pyramids": [
+              {
+                "name": "USA/D1/PV",
+                "multiplier": 1.1
+              }
+            ],
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "MATCHES_THEMES",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": [
+              {
+                "id": "lyvROvy",
+                "multiplier": 1.0,
+                "name": "ASI/D1 Power Pool Dec`26"
+              },
+              {
+                "id": "M4ZYQYD",
+                "multiplier": 2.0,
+                "name": "USA/D1 turnover 15...30% Theme"
+              }
+            ],
+            "alpha_id": "78L5RzPv"
+          },
+          {
+            "name": "OSMOSIS_ALLOCATION",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "78L5RzPv"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "name": "fitness",
+          "status": "fail",
+          "reason": "-0.03 >= 1"
+        },
+        {
+          "name": "sharpe",
+          "status": "fail",
+          "reason": "-0.1 >= 2"
+        },
+        {
+          "name": "turnover",
+          "status": "pass",
+          "reason": "0.01 < 0.0498 < 0.7"
+        },
+        {
+          "name": "platform_checks",
+          "status": "fail",
+          "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, LOW_2Y_SHARPE"
+        }
+      ]
+    },
+    "result": {
+      "alpha_id": "78L5RzPv",
+      "simulate_data": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "maxTrade": "ON",
+          "language": "PYTHON",
+          "visualization": false,
+          "lookback": 60,
+          "maxPosition": "OFF"
+        },
+        "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 60:\n        current = prices[-1]\n        past = prices[-1 - 60]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+      },
+      "is_stats": [
+        {
+          "pnl": -3358406,
+          "bookSize": 20000000,
+          "longCount": 1548,
+          "shortCount": 1539,
+          "turnover": 0.0499,
+          "returns": -0.0337,
+          "drawdown": 0.4414,
+          "margin": -0.001349,
+          "sharpe": -0.25,
+          "fitness": -0.13,
+          "startDate": "2014-01-01",
+          "riskNeutralized": {
+            "pnl": -1438874,
+            "bookSize": 20000000,
+            "longCount": 1548,
+            "shortCount": 1539,
+            "turnover": 0.0499,
+            "returns": -0.0144,
+            "drawdown": 0.1522,
+            "margin": -0.000578,
+            "fitness": -0.26,
+            "sharpe": -0.78
+          },
+          "alpha_id": "78L5RzPv"
+        }
+      ],
+      "pnl": null,
+      "stats": null,
+      "is_tests": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.58,
+          "value": -0.25,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": -0.13,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.0499,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.0499,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": -0.11,
+          "value": -0.26,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "limit": 1.58,
+          "value": -0.11,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "DATA_DIVERSITY",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "PROD_CORRELATION",
+          "result": "PENDING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "REGULAR_SUBMISSION",
+          "result": "PASS",
+          "limit": 4.0,
+          "value": 0.0,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "LOW_2Y_SHARPE",
+          "result": "FAIL",
+          "limit": 1.58,
+          "value": -0.48,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": [
+            {
+              "id": "AQP202612",
+              "name": "Alpha Quality Project December 2026"
+            },
+            {
+              "id": "CAC2026",
+              "name": "China Alpha Competition"
+            }
+          ],
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "MATCHES_PYRAMID",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": 1.0,
+          "multiplier": 1.1,
+          "pyramids": [
+            {
+              "name": "USA/D1/PV",
+              "multiplier": 1.1
+            }
+          ],
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "MATCHES_THEMES",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": [
+            {
+              "id": "lyvROvy",
+              "multiplier": 1.0,
+              "name": "ASI/D1 Power Pool Dec`26"
+            },
+            {
+              "id": "M4ZYQYD",
+              "multiplier": 2.0,
+              "name": "USA/D1 turnover 15...30% Theme"
+            }
+          ],
+          "alpha_id": "78L5RzPv"
+        },
+        {
+          "name": "OSMOSIS_ALLOCATION",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "78L5RzPv"
+        }
+      ],
+      "train": {
+        "pnl": -1150917,
+        "bookSize": 20000000,
+        "longCount": 1542,
+        "shortCount": 1533,
+        "turnover": 0.0498,
+        "returns": -0.0136,
+        "drawdown": 0.4414,
+        "margin": -0.000546,
+        "fitness": -0.03,
+        "sharpe": -0.1,
+        "startDate": "2014-01-01",
+        "riskNeutralized": {
+          "pnl": -1223895,
+          "bookSize": 20000000,
+          "longCount": 1542,
+          "shortCount": 1533,
+          "turnover": 0.0498,
+          "returns": -0.0145,
+          "drawdown": 0.1275,
+          "margin": -0.00058,
+          "fitness": -0.27,
+          "sharpe": -0.8
+        }
+      },
+      "test": {
+        "pnl": -2115088,
+        "bookSize": 20000000,
+        "longCount": 1581,
+        "shortCount": 1572,
+        "turnover": 0.0503,
+        "returns": -0.1395,
+        "drawdown": 0.2207,
+        "margin": -0.005546,
+        "fitness": -1.05,
+        "sharpe": -0.99,
+        "startDate": "2022-06-30",
+        "riskNeutralized": {
+          "pnl": -218207,
+          "bookSize": 20000000,
+          "longCount": 1582,
+          "shortCount": 1571,
+          "turnover": 0.0503,
+          "returns": -0.0144,
+          "drawdown": 0.0276,
+          "margin": -0.000573,
+          "fitness": -0.25,
+          "sharpe": -0.73
+        }
+      },
+      "category": "unclassified"
+    }
+  },
+  "e54230bfdf022e24fb3b91b72c8557d5c0ca0c7da41d59d21292efb42f69d330": {
+    "alpha_hash": "e54230bfdf022e24fb3b91b72c8557d5c0ca0c7da41d59d21292efb42f69d330",
+    "candidate_id": "paper_8ec3f7764cce7c62_h001_py_close_d120_USA_TOP3000_d1_SECTOR",
+    "paper_id": "paper_8ec3f7764cce7c62",
+    "alpha_id": "d5WMr3rv",
+    "status": "submitted",
+    "payload": {
+      "type": "REGULAR",
+      "settings": {
+        "instrumentType": "EQUITY",
+        "region": "USA",
+        "universe": "TOP3000",
+        "delay": 1,
+        "decay": 15,
+        "neutralization": "SECTOR",
+        "truncation": 0.08,
+        "pasteurization": "ON",
+        "testPeriod": "P1Y6M",
+        "maxTrade": "ON",
+        "language": "PYTHON",
+        "visualization": false,
+        "lookback": 120,
+        "maxPosition": "OFF"
+      },
+      "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 120:\n        current = prices[-1]\n        past = prices[-1 - 120]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+    },
+    "evaluation": {
+      "status": "rejected",
+      "metrics": {
+        "alpha_id": "d5WMr3rv",
+        "region": "USA",
+        "category": "unclassified",
+        "universe": "TOP3000",
+        "delay": 1,
+        "fitness": 0.12,
+        "sharpe": 0.23,
+        "returns": 0.0348,
+        "turnover": 0.0348,
+        "margin": 0.001996,
+        "drawdown": 0.4149,
+        "max_weight": null,
+        "self_correlation": null,
+        "sub_universe_sharpe": null,
+        "realization_horizon": null,
+        "selection_split": "train",
+        "platform_checks": [
+          {
+            "name": "LOW_SHARPE",
+            "result": "FAIL",
+            "limit": 1.58,
+            "value": 0.09,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "LOW_FITNESS",
+            "result": "FAIL",
+            "limit": 1.0,
+            "value": 0.03,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "LOW_TURNOVER",
+            "result": "PASS",
+            "limit": 0.01,
+            "value": 0.035,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "HIGH_TURNOVER",
+            "result": "PASS",
+            "limit": 0.7,
+            "value": 0.035,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "CONCENTRATED_WEIGHT",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "LOW_SUB_UNIVERSE_SHARPE",
+            "result": "PASS",
+            "limit": 0.04,
+            "value": 0.04,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "CLUSTER_TEST",
+            "result": "WARNING",
+            "limit": 1.58,
+            "value": 0.21,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "SELF_CORRELATION",
+            "result": "PENDING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "DATA_DIVERSITY",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "PROD_CORRELATION",
+            "result": "PENDING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "REGULAR_SUBMISSION",
+            "result": "PASS",
+            "limit": 4.0,
+            "value": 0.0,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "LOW_2Y_SHARPE",
+            "result": "FAIL",
+            "limit": 1.58,
+            "value": -0.12,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "MATCHES_COMPETITION",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": [
+              {
+                "id": "AQP202612",
+                "name": "Alpha Quality Project December 2026"
+              },
+              {
+                "id": "CAC2026",
+                "name": "China Alpha Competition"
+              }
+            ],
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "MATCHES_PYRAMID",
+            "result": "PASS",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": 1.0,
+            "multiplier": 1.1,
+            "pyramids": [
+              {
+                "name": "USA/D1/PV",
+                "multiplier": 1.1
+              }
+            ],
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "MATCHES_THEMES",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": [
+              {
+                "id": "lyvROvy",
+                "multiplier": 1.0,
+                "name": "ASI/D1 Power Pool Dec`26"
+              },
+              {
+                "id": "M4ZYQYD",
+                "multiplier": 2.0,
+                "name": "USA/D1 turnover 15...30% Theme"
+              }
+            ],
+            "alpha_id": "d5WMr3rv"
+          },
+          {
+            "name": "OSMOSIS_ALLOCATION",
+            "result": "WARNING",
+            "limit": NaN,
+            "value": NaN,
+            "competitions": NaN,
+            "effective": NaN,
+            "multiplier": NaN,
+            "pyramids": NaN,
+            "themes": NaN,
+            "alpha_id": "d5WMr3rv"
+          }
+        ]
+      },
+      "gates": [
+        {
+          "name": "fitness",
+          "status": "fail",
+          "reason": "0.12 >= 1"
+        },
+        {
+          "name": "sharpe",
+          "status": "fail",
+          "reason": "0.23 >= 2"
+        },
+        {
+          "name": "turnover",
+          "status": "pass",
+          "reason": "0.01 < 0.0348 < 0.7"
+        },
+        {
+          "name": "platform_checks",
+          "status": "fail",
+          "reason": "LOW_SHARPE, LOW_FITNESS, LOW_2Y_SHARPE"
+        }
+      ]
+    },
+    "result": {
+      "alpha_id": "d5WMr3rv",
+      "simulate_data": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "maxTrade": "ON",
+          "language": "PYTHON",
+          "visualization": false,
+          "lookback": 120,
+          "maxPosition": "OFF"
+        },
+        "regular": "from brain.alphas import alpha\nimport numpy as np\n\n\n@alpha(data=[\"close\"], store=[])\ndef paper_alpha(data, store):\n    # Benchmark-free close-return proxy; this is not an exact index-relative replication.\n    prices = data.close.astype(np.float32, copy=False)\n    universe = data.universe[-1].astype(bool, copy=False)\n    signal = np.full(prices.shape[1], np.nan, dtype=np.float32)\n    if prices.shape[0] > 120:\n        current = prices[-1]\n        past = prices[-1 - 120]\n        valid = np.isfinite(current) & np.isfinite(past) & (np.abs(past) > np.float32(1e-12))\n        signal[valid] = (current[valid] / past[valid] - np.float32(1.0)).astype(np.float32)\n\n    valid = np.isfinite(signal) & universe\n    ranks = np.full(signal.shape, np.nan, dtype=np.float32)\n    if np.any(valid):\n        order = np.argsort(signal[valid], kind=\"mergesort\")\n        ranked = np.empty(order.shape[0], dtype=np.float32)\n        ranked[order] = np.linspace(0.0, 1.0, order.shape[0], dtype=np.float32)\n        ranks[valid] = ranked\n        signal = ranks\n    signal[~universe] = np.nan\n    return signal.astype(np.float32)\n"
+      },
+      "is_stats": [
+        {
+          "pnl": 1367175,
+          "bookSize": 20000000,
+          "longCount": 1526,
+          "shortCount": 1515,
+          "turnover": 0.035,
+          "returns": 0.0137,
+          "drawdown": 0.4149,
+          "margin": 0.000783,
+          "sharpe": 0.09,
+          "fitness": 0.03,
+          "startDate": "2014-01-01",
+          "riskNeutralized": {
+            "pnl": -459267,
+            "bookSize": 20000000,
+            "longCount": 1526,
+            "shortCount": 1515,
+            "turnover": 0.035,
+            "returns": -0.0046,
+            "drawdown": 0.0835,
+            "margin": -0.000263,
+            "fitness": -0.06,
+            "sharpe": -0.29
+          },
+          "alpha_id": "d5WMr3rv"
+        }
+      ],
+      "pnl": null,
+      "stats": null,
+      "is_tests": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.58,
+          "value": 0.09,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.03,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.035,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.035,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.04,
+          "value": 0.04,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "CLUSTER_TEST",
+          "result": "WARNING",
+          "limit": 1.58,
+          "value": 0.21,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "DATA_DIVERSITY",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "PROD_CORRELATION",
+          "result": "PENDING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "REGULAR_SUBMISSION",
+          "result": "PASS",
+          "limit": 4.0,
+          "value": 0.0,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "LOW_2Y_SHARPE",
+          "result": "FAIL",
+          "limit": 1.58,
+          "value": -0.12,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": [
+            {
+              "id": "AQP202612",
+              "name": "Alpha Quality Project December 2026"
+            },
+            {
+              "id": "CAC2026",
+              "name": "China Alpha Competition"
+            }
+          ],
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "MATCHES_PYRAMID",
+          "result": "PASS",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": 1.0,
+          "multiplier": 1.1,
+          "pyramids": [
+            {
+              "name": "USA/D1/PV",
+              "multiplier": 1.1
+            }
+          ],
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "MATCHES_THEMES",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": [
+            {
+              "id": "lyvROvy",
+              "multiplier": 1.0,
+              "name": "ASI/D1 Power Pool Dec`26"
+            },
+            {
+              "id": "M4ZYQYD",
+              "multiplier": 2.0,
+              "name": "USA/D1 turnover 15...30% Theme"
+            }
+          ],
+          "alpha_id": "d5WMr3rv"
+        },
+        {
+          "name": "OSMOSIS_ALLOCATION",
+          "result": "WARNING",
+          "limit": NaN,
+          "value": NaN,
+          "competitions": NaN,
+          "effective": NaN,
+          "multiplier": NaN,
+          "pyramids": NaN,
+          "themes": NaN,
+          "alpha_id": "d5WMr3rv"
+        }
+      ],
+      "train": {
+        "pnl": 2944829,
+        "bookSize": 20000000,
+        "longCount": 1517,
+        "shortCount": 1507,
+        "turnover": 0.0348,
+        "returns": 0.0348,
+        "drawdown": 0.4149,
+        "margin": 0.001996,
+        "fitness": 0.12,
+        "sharpe": 0.23,
+        "startDate": "2014-01-01",
+        "riskNeutralized": {
+          "pnl": -118565,
+          "bookSize": 20000000,
+          "longCount": 1517,
+          "shortCount": 1507,
+          "turnover": 0.0348,
+          "returns": -0.0014,
+          "drawdown": 0.0518,
+          "margin": -8e-05,
+          "fitness": -0.01,
+          "sharpe": -0.09
+        }
+      },
+      "test": {
+        "pnl": -1501388,
+        "bookSize": 20000000,
+        "longCount": 1577,
+        "shortCount": 1559,
+        "turnover": 0.0358,
+        "returns": -0.099,
+        "drawdown": 0.2041,
+        "margin": -0.005531,
+        "fitness": -0.6,
+        "sharpe": -0.67,
+        "startDate": "2022-06-30",
+        "riskNeutralized": {
+          "pnl": -345012,
+          "bookSize": 20000000,
+          "longCount": 1578,
+          "shortCount": 1558,
+          "turnover": 0.0358,
+          "returns": -0.0228,
+          "drawdown": 0.0396,
+          "margin": -0.001272,
+          "fitness": -0.58,
+          "sharpe": -1.35
+        }
+      },
+      "category": "unclassified"
+    }
+  }
+}

@@ -142,6 +142,10 @@ class AlphaCandidate:
             "visualization": self.visualization,
         }
         if self.language == "PYTHON":
+            # BRAIN's Python Alpha endpoint rejects Fast Expression-only
+            # unitHandling and nanHandling settings.
+            settings.pop("unitHandling")
+            settings.pop("nanHandling")
             settings["lookback"] = self.lookback or 260
             settings["maxPosition"] = "OFF"
         return {

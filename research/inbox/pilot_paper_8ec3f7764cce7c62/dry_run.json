@@ -1,0 +1,769 @@
+{
+  "pipeline_version": 3,
+  "job_id": "pilot_paper_8ec3f7764cce7c62",
+  "paper": {
+    "paper_id": "paper_8ec3f7764cce7c62",
+    "title": "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency",
+    "source_path": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+    "extracted_at": "2026-11-09T12:56:28.516802+00:00",
+    "abstract": "Jegadeesh and Titman (1993) document that relative-strength strategies, which buy stocks with strong historical returns and sell stocks with weak historical returns, generate significant positive returns over 3- to 12-month holding periods. Their analysis of NYSE and AMEX stocks from 1965 to 1989 finds that profitability is primarily associated with serial correlation in firm-specific returns rather than systematic risk or delayed reactions to common factors. The strongest documented strategy uses a 12-month formation period and a 3-month holding period, while the extensively analyzed 6-month formation and 6-month holding strategy generates a compounded excess return of approximately 12.01% annually. Returns exhibit seasonality, particularly negative January performance, and partial reversal over the subsequent two years. Earnings announcement returns provide additional evidence of delayed price reactions to firm-specific information. The following hypotheses translate these empirical findings into testable WorldQuant BRAIN experiments. The proposed formulas are experimental approximations, not claims that the original paper tested these exact expressions.",
+    "hypotheses": [
+      {
+        "hypothesis_id": "paper_8ec3f7764cce7c62_h001",
+        "statement": "Stocks with higher returns over the previous 3 to 12 months will outperform stocks with lower returns over the same formation period during subsequent holding periods of 3 to 12 months.",
+        "mechanism": "The paper attributes relative-strength profitability primarily to persistence in firm-specific returns. Investors appear to underreact to firm-specific information, allowing past winners to continue outperforming past losers.",
+        "category": "Price Momentum / Cross-Sectional Momentum",
+        "holding_horizon": "3 to 12 months, with formation periods of 3, 6, 9, and 12 months.",
+        "required_inputs": [
+          "Daily stock returns",
+          "Historical stock prices"
+        ],
+        "candidate_formulas": [
+          "ts_sum(returns, 63)",
+          "ts_sum(returns, 126)",
+          "ts_sum(returns, 189)",
+          "ts_sum(returns, 252)",
+          "rank(ts_sum(returns, 126))",
+          "rank(ts_sum(returns, 252))"
+        ],
+        "limitations": [
+          "The paper uses monthly compounded returns, whereas the proposed expressions use daily returns as a practical approximation.",
+          "The original strategy buys the highest-return decile and sells the lowest-return decile using equally weighted portfolios.",
+          "The formulas represent cross-sectional signal approximations rather than exact portfolio replication.",
+          "The paper does not establish that the same historical profitability persists in contemporary markets.",
+          "Transaction costs, turnover, universe selection, and liquidity constraints must be evaluated separately."
+        ],
+        "provenance": [
+          {
+            "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+            "locator": "Section I, Trading Strategies, pp. 67-68; Section II, Table I, pp. 68-70; Section IX, Conclusions, p. 89.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8ec3f7764cce7c62_h002",
+        "statement": "A 12-month historical return signal combined with a shorter 3-month holding horizon will generate stronger relative-strength performance than several alternative formation and holding-period combinations.",
+        "mechanism": "The paper identifies the 12-month formation and 3-month holding strategy as its most successful zero-cost strategy. It generates average monthly returns of 1.31% without a formation-to-holding gap and 1.49% with a one-week gap.",
+        "category": "Price Momentum / Lookback Optimization",
+        "holding_horizon": "3 months, with a 12-month formation period.",
+        "required_inputs": [
+          "Daily stock returns"
+        ],
+        "candidate_formulas": [
+          "rank(ts_sum(returns, 252))"
+        ],
+        "limitations": [
+          "The 252-trading-day lookback approximates the paper's 12-month formation period.",
+          "The formula does not explicitly implement a 3-month holding period; holding horizon must be controlled during portfolio evaluation.",
+          "The original result uses historical NYSE and AMEX stocks from 1965 to 1989.",
+          "The reported profitability does not guarantee that 12-month momentum is optimal in other markets or periods."
+        ],
+        "provenance": [
+          {
+            "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+            "locator": "Section II, Table I, Panel A and Panel B, pp. 68-70; discussion on pp. 68-69.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8ec3f7764cce7c62_h003",
+        "statement": "Relative-strength signals will retain positive predictive performance when stocks are evaluated within size-based and beta-based groups rather than across the entire stock universe.",
+        "mechanism": "The paper finds that momentum profitability remains approximately similar across small-, medium-, and large-capitalization groups and across beta-based subsamples. This suggests that the effect is not primarily explained by cross-sectional systematic risk differences.",
+        "category": "Price Momentum / Risk-Controlled Momentum",
+        "holding_horizon": "6-month formation and 6-month holding periods.",
+        "required_inputs": [
+          "Daily stock returns",
+          "Market capitalization",
+          "Beta",
+          "Historical market returns"
+        ],
+        "candidate_formulas": [
+          "rank(ts_sum(returns, 126))"
+        ],
+        "limitations": [
+          "The paper uses ex ante beta estimates and market capitalization to construct separate subsamples.",
+          "The proposed formula only captures the momentum component.",
+          "Size and beta neutralization require appropriate universe grouping or portfolio construction.",
+          "The original results show some variation in profitability across size and beta groups.",
+          "The paper does not establish that risk-neutralized momentum will outperform unadjusted momentum."
+        ],
+        "provenance": [
+          {
+            "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+            "locator": "Section IV, Profitability of Relative Strength Strategies Within Size- and Beta-Based Subsamples, pp. 76-77; Table III, pp. 78-79.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8ec3f7764cce7c62_h004",
+        "statement": "Momentum signals will generate positive returns outside January, while January performance will be substantially weaker or negative.",
+        "mechanism": "The paper documents a pronounced seasonal pattern in relative-strength returns. The 6-month/6-month strategy loses approximately 6.86% on average in January but generates an average monthly return of 1.66% during February through December. The authors discuss tax-related selling, window dressing, and bid-ask effects as possible explanations.",
+        "category": "Seasonality / Calendar Effects / Price Momentum",
+        "holding_horizon": "6-month formation and 6-month holding periods, evaluated separately by calendar month.",
+        "required_inputs": [
+          "Daily stock returns",
+          "Calendar month",
+          "Historical stock prices"
+        ],
+        "candidate_formulas": [
+          "rank(ts_sum(returns, 126))"
+        ],
+        "limitations": [
+          "The original evidence concerns portfolio-level calendar-month returns, not a standalone stock-level January signal.",
+          "The proposed formula does not encode calendar-month information.",
+          "A calendar-conditioned experiment requires calendar information to be supplied through an appropriate BRAIN-supported mechanism.",
+          "The proposed experiment should distinguish January performance from February-December performance.",
+          "The seasonal effect may be specific to the historical sample."
+        ],
+        "provenance": [
+          {
+            "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+            "locator": "Section V.A, Seasonal Patterns in Relative Strength Portfolio Returns, pp. 78-81; Table IV, p. 80; Table V, p. 81.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8ec3f7764cce7c62_h005",
+        "statement": "Stocks selected as past winners will initially outperform past losers, but this relative-strength advantage will weaken and partially reverse over longer subsequent horizons.",
+        "mechanism": "The event-time analysis documents positive relative-strength returns during the first year after portfolio formation, followed by negative returns during the second year and first half of the third year. Cumulative returns decline from approximately 9.5% after 12 months to approximately 4% after 36 months. This pattern suggests that part of the initial price movement is temporary.",
+        "category": "Price Momentum / Long-Term Reversal",
+        "holding_horizon": "Initial 12-month momentum followed by a 12- to 36-month reversal evaluation.",
+        "required_inputs": [
+          "Daily stock returns",
+          "Historical stock prices"
+        ],
+        "candidate_formulas": [
+          "rank(ts_sum(returns, 252))",
+          "rank(-ts_sum(returns, 756))"
+        ],
+        "limitations": [
+          "The first formula represents the initial momentum signal.",
+          "The second formula is an experimental approximation of long-horizon reversal, not an exact replication of the paper's event-time portfolio analysis.",
+          "The paper reports that the negative returns during years two and three are not statistically significant.",
+          "The cumulative 36-month abnormal return is not statistically different from zero.",
+          "Long lookback windows require sufficient historical data and may substantially reduce the usable universe."
+        ],
+        "provenance": [
+          {
+            "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+            "locator": "Section VI, Performance of Relative Strength Portfolios in Event Time, pp. 83-85; Table VII, p. 84; Section IX, Conclusions, p. 89.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8ec3f7764cce7c62_h006",
+        "statement": "Stocks classified as past winners will exhibit stronger earnings-announcement-period returns than past losers during the first several months following portfolio formation, with the relationship subsequently reversing.",
+        "mechanism": "The paper documents higher three-day earnings-announcement returns for past winners than past losers during the first six months after portfolio formation. From months 8 through 20, the relationship becomes negative, indicating that past losers subsequently experience stronger announcement-period returns.",
+        "category": "Earnings Momentum / Event-Driven / Fundamental Information Underreaction",
+        "holding_horizon": "Initial 6-month post-formation period, followed by an 8- to 20-month reversal evaluation.",
+        "required_inputs": [
+          "Daily stock returns",
+          "Historical stock prices",
+          "Quarterly earnings announcement dates",
+          "Earnings announcement information"
+        ],
+        "candidate_formulas": [
+          "rank(ts_sum(returns, 126))"
+        ],
+        "limitations": [
+          "The original study calculates three-day returns around quarterly earnings announcements using days -2 through 0.",
+          "The earnings-announcement dates are obtained from the COMPUSTAT quarterly industrial database.",
+          "The proposed formula captures historical price momentum but does not reproduce event-window returns.",
+          "Earnings announcement dates and event-window returns are not explicitly established as available BRAIN inputs.",
+          "If event dates or announcement-period returns cannot be mapped to BRAIN inputs, this hypothesis requires an external research implementation.",
+          "The original earnings announcement analysis covers 1980-1989."
+        ],
+        "provenance": [
+          {
+            "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+            "locator": "Section VIII, Stock Returns Around Earnings Announcement Dates, pp. 87-89; Table IX, p. 88.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8ec3f7764cce7c62_h007",
+        "statement": "Relative-strength profitability is more strongly associated with serial correlation in firm-specific returns than with serial correlation in common market-factor returns.",
+        "mechanism": "The paper decomposes relative-strength profits into cross-sectional dispersion in expected returns, serial correlation in factor returns, and serial covariance in firm-specific returns. It finds negative serial covariance in equally weighted market-index returns and positive average serial covariance in individual-stock market-model residuals. The evidence is inconsistent with common-factor lead-lag effects being the principal source of profitability.",
+        "category": "Idiosyncratic Momentum / Residual Momentum / Factor-Adjusted Momentum",
+        "holding_horizon": "6-month formation and 6-month holding periods.",
+        "required_inputs": [
+          "Daily stock returns",
+          "Historical market returns",
+          "Market-model residual returns",
+          "Market beta"
+        ],
+        "candidate_formulas": [],
+        "limitations": [
+          "The paper's empirical decomposition requires market-model estimation and firm-specific return residuals.",
+          "No exact BRAIN-compatible operator or input mapping for the paper's market-model residual construction is established here.",
+          "A residual-momentum implementation requires an independently validated method of estimating firm-specific returns.",
+          "The paper's findings do not establish that residual momentum is superior to ordinary price momentum.",
+          "This hypothesis should remain unmapped until the required residual-return inputs and calculations are verified."
+        ],
+        "provenance": [
+          {
+            "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+            "locator": "Section III.A, A Simple One-Factor Model, pp. 71-72; Section III.C, The Serial Covariance of 6-Month Returns, p. 73; Section III.D, Lead-Lag Effects and Relative Strength Profits, pp. 74-75.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8ec3f7764cce7c62_h008",
+        "statement": "Relative-strength profitability is generated primarily by the long positions in past winners rather than by the short positions in past losers when abnormal returns are evaluated against the value-weighted market benchmark.",
+        "mechanism": "The paper reports significant positive abnormal returns for the winners portfolio, whereas the abnormal returns of the losers portfolio are not statistically significant against the value-weighted market benchmark. This suggests that the long side contributes substantially to the strategy's abnormal performance.",
+        "category": "Price Momentum / Long-Only Momentum",
+        "holding_horizon": "6-month formation and 6-month holding periods.",
+        "required_inputs": [
+          "Daily stock returns",
+          "Historical stock prices",
+          "Market returns"
+        ],
+        "candidate_formulas": [
+          "rank(ts_sum(returns, 126))"
+        ],
+        "limitations": [
+          "The original evidence concerns portfolio-level abnormal returns rather than a standalone long-only alpha.",
+          "The findings depend on the selected market benchmark.",
+          "The paper also reports significant positive and negative abnormal returns for winners and losers when using the equally weighted index as the benchmark.",
+          "The formula captures the winner-selection component but does not reproduce benchmark-adjusted portfolio returns.",
+          "Long-only implementation must be evaluated independently of the original zero-cost strategy."
+        ],
+        "provenance": [
+          {
+            "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+            "locator": "Section IV, discussion of risk-adjusted returns, pp. 76-77; Table III, Panel B, pp. 78-79.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8ec3f7764cce7c62_h009",
+        "statement": "A one-week gap between measuring historical returns and beginning the holding period will preserve or improve relative-strength profitability by reducing the influence of bid-ask spreads, price pressure, and short-term price-reaction effects.",
+        "mechanism": "The paper evaluates strategies that skip one week between portfolio formation and the holding period. The authors introduce this gap to avoid some bid-ask spread, price-pressure, and lagged-reaction effects associated with short-term return reversals. Reported returns are generally slightly higher for strategies incorporating the one-week gap.",
+        "category": "Price Momentum / Signal Delay / Microstructure",
+        "holding_horizon": "3 to 12 months, with formation periods of 3 to 12 months and a one-week gap.",
+        "required_inputs": [
+          "Daily stock returns"
+        ],
+        "candidate_formulas": [
+          "rank(ts_sum(returns, 126))",
+          "rank(ts_sum(returns, 252))"
+        ],
+        "limitations": [
+          "The formulas do not explicitly implement a one-week signal delay.",
+          "The original experiment requires portfolio formation and subsequent delayed execution.",
+          "A delayed implementation must be evaluated separately from the signal calculation.",
+          "The improvement is not uniform across all formation and holding-period combinations.",
+          "Execution costs and market impact remain important considerations."
+        ],
+        "provenance": [
+          {
+            "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+            "locator": "Section I, Trading Strategies, pp. 67-68; Section II, Table I, Panels A and B, pp. 68-70.",
+            "excerpt": ""
+          }
+        ]
+      },
+      {
+        "hypothesis_id": "paper_8ec3f7764cce7c62_h010",
+        "statement": "Relative-strength signals will retain positive abnormal performance across multiple historical subperiods, although the magnitude of profitability will vary across market regimes.",
+        "mechanism": "The paper examines five-year subperiods from 1965 to 1989. The strategy generates positive average returns in four of the five subperiods for the full universe, with the exception of 1975-1979. Returns remain positive across all five subperiods when January is excluded.",
+        "category": "Price Momentum / Regime Robustness / Temporal Stability",
+        "holding_horizon": "6-month formation and 6-month holding periods, evaluated over rolling or non-overlapping multi-year periods.",
+        "required_inputs": [
+          "Daily stock returns",
+          "Historical stock prices",
+          "Calendar month"
+        ],
+        "candidate_formulas": [
+          "rank(ts_sum(returns, 126))"
+        ],
+        "limitations": [
+          "The original subperiod analysis uses five-year intervals rather than a continuous regime-classification signal.",
+          "The formula represents the underlying momentum factor, not the subperiod evaluation procedure.",
+          "The paper documents meaningful variation in profitability across historical subperiods.",
+          "The proposed experiment requires separate out-of-sample and regime-specific evaluation.",
+          "The historical results should not be interpreted as proof of future profitability."
+        ],
+        "provenance": [
+          {
+            "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+            "locator": "Section V.B, Portfolio Returns Over 5-Year Subperiods, pp. 82-83; Table VI, p. 82.",
+            "excerpt": ""
+          }
+        ]
+      }
+    ],
+    "provenance": [
+      {
+        "source": "research/inbox/job_20261109T125611Z_ed02251ff8152b78/tmp8b5l1qwt.pdf",
+        "locator": "structured extraction",
+        "excerpt": ""
+      }
+    ],
+    "extraction_status": "structured_draft"
+  },
+  "mappings": [
+    {
+      "hypothesis_id": "paper_8ec3f7764cce7c62_h001",
+      "fields": [
+        {
+          "requested": "Daily stock returns",
+          "resolved": "returns",
+          "status": "verified_live"
+        }
+      ],
+      "operators": [
+        {
+          "resolved": "rank",
+          "status": "verified_live"
+        },
+        {
+          "resolved": "ts_mean",
+          "status": "verified_live"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_252",
+      "paper_id": "paper_8ec3f7764cce7c62",
+      "hypothesis_id": "paper_8ec3f7764cce7c62_h001",
+      "expression": "rank(ts_mean(returns, 252))",
+      "language": "FASTEXPR",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 15,
+      "neutralization": "SECTOR",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "test_period": "P1Y6M",
+      "unit_handling": "VERIFY",
+      "nan_handling": "OFF",
+      "max_trade": "ON",
+      "visualization": false,
+      "lookback": 252,
+      "category": "momentum",
+      "parent_candidate_id": "",
+      "provenance": [],
+      "payload": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "unitHandling": "VERIFY",
+          "nanHandling": "OFF",
+          "maxTrade": "ON",
+          "language": "FASTEXPR",
+          "visualization": false
+        },
+        "regular": "rank(ts_mean(returns, 252))"
+      }
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_126",
+      "paper_id": "paper_8ec3f7764cce7c62",
+      "hypothesis_id": "paper_8ec3f7764cce7c62_h001",
+      "expression": "rank(ts_mean(returns, 126))",
+      "language": "FASTEXPR",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 15,
+      "neutralization": "SECTOR",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "test_period": "P1Y6M",
+      "unit_handling": "VERIFY",
+      "nan_handling": "OFF",
+      "max_trade": "ON",
+      "visualization": false,
+      "lookback": 126,
+      "category": "momentum",
+      "parent_candidate_id": "",
+      "provenance": [],
+      "payload": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "unitHandling": "VERIFY",
+          "nanHandling": "OFF",
+          "maxTrade": "ON",
+          "language": "FASTEXPR",
+          "visualization": false
+        },
+        "regular": "rank(ts_mean(returns, 126))"
+      }
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_63",
+      "paper_id": "paper_8ec3f7764cce7c62",
+      "hypothesis_id": "paper_8ec3f7764cce7c62_h001",
+      "expression": "rank(ts_mean(returns, 63))",
+      "language": "FASTEXPR",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 15,
+      "neutralization": "SECTOR",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "test_period": "P1Y6M",
+      "unit_handling": "VERIFY",
+      "nan_handling": "OFF",
+      "max_trade": "ON",
+      "visualization": false,
+      "lookback": 63,
+      "category": "momentum",
+      "parent_candidate_id": "",
+      "provenance": [],
+      "payload": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "unitHandling": "VERIFY",
+          "nanHandling": "OFF",
+          "maxTrade": "ON",
+          "language": "FASTEXPR",
+          "visualization": false
+        },
+        "regular": "rank(ts_mean(returns, 63))"
+      }
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_189",
+      "paper_id": "paper_8ec3f7764cce7c62",
+      "hypothesis_id": "paper_8ec3f7764cce7c62_h001",
+      "expression": "rank(ts_mean(returns, 189))",
+      "language": "FASTEXPR",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 15,
+      "neutralization": "SECTOR",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "test_period": "P1Y6M",
+      "unit_handling": "VERIFY",
+      "nan_handling": "OFF",
+      "max_trade": "ON",
+      "visualization": false,
+      "lookback": 189,
+      "category": "momentum",
+      "parent_candidate_id": "",
+      "provenance": [],
+      "payload": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "unitHandling": "VERIFY",
+          "nanHandling": "OFF",
+          "maxTrade": "ON",
+          "language": "FASTEXPR",
+          "visualization": false
+        },
+        "regular": "rank(ts_mean(returns, 189))"
+      }
+    }
+  ],
+  "fast_expression_candidates": [
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_252",
+      "paper_id": "paper_8ec3f7764cce7c62",
+      "hypothesis_id": "paper_8ec3f7764cce7c62_h001",
+      "expression": "rank(ts_mean(returns, 252))",
+      "language": "FASTEXPR",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 15,
+      "neutralization": "SECTOR",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "test_period": "P1Y6M",
+      "unit_handling": "VERIFY",
+      "nan_handling": "OFF",
+      "max_trade": "ON",
+      "visualization": false,
+      "lookback": 252,
+      "category": "momentum",
+      "parent_candidate_id": "",
+      "provenance": [],
+      "payload": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "unitHandling": "VERIFY",
+          "nanHandling": "OFF",
+          "maxTrade": "ON",
+          "language": "FASTEXPR",
+          "visualization": false
+        },
+        "regular": "rank(ts_mean(returns, 252))"
+      }
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_126",
+      "paper_id": "paper_8ec3f7764cce7c62",
+      "hypothesis_id": "paper_8ec3f7764cce7c62_h001",
+      "expression": "rank(ts_mean(returns, 126))",
+      "language": "FASTEXPR",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 15,
+      "neutralization": "SECTOR",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "test_period": "P1Y6M",
+      "unit_handling": "VERIFY",
+      "nan_handling": "OFF",
+      "max_trade": "ON",
+      "visualization": false,
+      "lookback": 126,
+      "category": "momentum",
+      "parent_candidate_id": "",
+      "provenance": [],
+      "payload": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "unitHandling": "VERIFY",
+          "nanHandling": "OFF",
+          "maxTrade": "ON",
+          "language": "FASTEXPR",
+          "visualization": false
+        },
+        "regular": "rank(ts_mean(returns, 126))"
+      }
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_63",
+      "paper_id": "paper_8ec3f7764cce7c62",
+      "hypothesis_id": "paper_8ec3f7764cce7c62_h001",
+      "expression": "rank(ts_mean(returns, 63))",
+      "language": "FASTEXPR",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 15,
+      "neutralization": "SECTOR",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "test_period": "P1Y6M",
+      "unit_handling": "VERIFY",
+      "nan_handling": "OFF",
+      "max_trade": "ON",
+      "visualization": false,
+      "lookback": 63,
+      "category": "momentum",
+      "parent_candidate_id": "",
+      "provenance": [],
+      "payload": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "unitHandling": "VERIFY",
+          "nanHandling": "OFF",
+          "maxTrade": "ON",
+          "language": "FASTEXPR",
+          "visualization": false
+        },
+        "regular": "rank(ts_mean(returns, 63))"
+      }
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_189",
+      "paper_id": "paper_8ec3f7764cce7c62",
+      "hypothesis_id": "paper_8ec3f7764cce7c62_h001",
+      "expression": "rank(ts_mean(returns, 189))",
+      "language": "FASTEXPR",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 15,
+      "neutralization": "SECTOR",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "test_period": "P1Y6M",
+      "unit_handling": "VERIFY",
+      "nan_handling": "OFF",
+      "max_trade": "ON",
+      "visualization": false,
+      "lookback": 189,
+      "category": "momentum",
+      "parent_candidate_id": "",
+      "provenance": [],
+      "payload": {
+        "type": "REGULAR",
+        "settings": {
+          "instrumentType": "EQUITY",
+          "region": "USA",
+          "universe": "TOP3000",
+          "delay": 1,
+          "decay": 15,
+          "neutralization": "SECTOR",
+          "truncation": 0.08,
+          "pasteurization": "ON",
+          "testPeriod": "P1Y6M",
+          "unitHandling": "VERIFY",
+          "nanHandling": "OFF",
+          "maxTrade": "ON",
+          "language": "FASTEXPR",
+          "visualization": false
+        },
+        "regular": "rank(ts_mean(returns, 189))"
+      }
+    }
+  ],
+  "python_alpha_candidates": [],
+  "validation": [
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_252",
+      "status": "valid",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_126",
+      "status": "valid",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_63",
+      "status": "valid",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_189",
+      "status": "valid",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "simulation_plan": [
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_252",
+      "alpha_hash": "4fa414fa32e80f5c8e79355ca062caeeb21a42595b4650819639cb3dba5a80c3",
+      "action": "submit",
+      "reason": "within dry-run budget"
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_126",
+      "alpha_hash": "2a3beaba1f6f5ec6d6a8362e03155beb4afa41f96d58962d28a31e72ae34ac5f",
+      "action": "submit",
+      "reason": "within dry-run budget"
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_63",
+      "alpha_hash": "54e50b28d4b6afdec4c66a2b697cc5b23bb10f166b95980069a544384a5fb4af",
+      "action": "submit",
+      "reason": "within dry-run budget"
+    },
+    {
+      "candidate_id": "paper_8ec3f7764cce7c62_h001_fastexpr_mean_189",
+      "alpha_hash": "85170a92161d949079cebfebfc13e4f2dfa0bdaa49f93731fef0277f7e727a76",
+      "action": "submit",
+      "reason": "within dry-run budget"
+    }
+  ],
+  "status": "dry_run_ready",
+  "research_design": {
+    "thesis": "Stocks with higher returns over the previous 3 to 12 months will outperform stocks with lower returns over the same formation period during subsequent holding periods of 3 to 12 months.",
+    "expected_holding_horizon": "3 to 12 months, with formation periods of 3, 6, 9, and 12 months.",
+    "field_rationale": "Mean daily returns are a fixed-window, arithmetic proxy for formation-period returns; cross-sectional rank removes the constant 1/window scaling.",
+    "replication_limit": "This is a daily-updated formation-lookback screen. It does not implement monthly decile rebalancing, overlapping 3- to 12-month holdings, or the optional one-week formation-to-holding gap used in the paper.",
+    "screening_order": "Test the 252- and 126-day formation windows first, then review training metrics before spending quota on 63 and 189 days.",
+    "related_field_overlap": "The earlier Python close-price momentum proxies overlap conceptually; this pilot uses only the returns field.",
+    "settings": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "neutralization": "SECTOR",
+      "decay": 15,
+      "truncation": 0.08
+    },
+    "live_catalog": {
+      "field": "returns",
+      "operators": [
+        "rank",
+        "ts_mean"
+      ],
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "field_description": "Daily returns",
+      "field_coverage": 1.0,
+      "field_date_start": null,
+      "field_date_end": null
+    },
+    "date_coverage_note": "Check field date coverage in the BRAIN Data page if the API omits start/end dates.",
+    "next_hypothesis": "If no training signal reaches the 0.50 Sharpe floor, stop this family and research a distinct mechanism."
+  }
+}
